@@ -1,0 +1,454 @@
+(() => {
+  const PAGE = document.body.dataset.page || 'home';
+  const LANGS = [
+    ['en', 'English'],
+    ['zh-Hans', '简体中文'],
+    ['zh-Hant', '繁體中文'],
+    ['fr', 'Français'],
+    ['es', 'Español'],
+    ['ar', 'العربية'],
+  ];
+  const NAV = {
+    en: { privacy: 'Privacy Policy', support: 'Support' },
+    'zh-Hans': { privacy: '隐私政策', support: '支持' },
+    'zh-Hant': { privacy: '隱私政策', support: '支援' },
+    fr: { privacy: 'Confidentialité', support: 'Assistance' },
+    es: { privacy: 'Privacidad', support: 'Soporte' },
+    ar: { privacy: 'سياسة الخصوصية', support: 'الدعم' }
+  };
+  const T = {
+    home: {
+      en: {
+        title: 'PhoneTouchMouse',
+        eyebrow: 'iPhone + Mac',
+        headline: 'Turn your iPhone into a Mac trackpad and keyboard',
+        lead: 'Bluetooth HID, no computer-side app. A full keyboard, shortcuts, an adjustable split, haptic feedback and light/dark themes. Optional low-latency Wi-Fi mode.',
+        f1: 'Bluetooth HID', f1d: 'Pair once and control your Mac directly.',
+        f2: 'Full keyboard', f2d: 'Shortcuts, modifiers and press-and-hold delete.',
+        f3: 'Made for daily use', f3d: 'Adjustable split, themes, haptics and six languages.',
+        privacy: 'Privacy Policy', support: 'Support', footer: '© 2026 Runzhe Du · PhoneTouchMouse'
+      },
+      'zh-Hans': {
+        title: 'PhoneTouchMouse',
+        eyebrow: 'iPhone + Mac',
+        headline: '把 iPhone 变成 Mac 的触控板和键盘',
+        lead: '蓝牙 HID 直连，无需电脑端软件。完整键盘、快捷键、可调分屏、震动反馈和浅色/深色主题；可选 Wi-Fi 低延迟模式。',
+        f1: '蓝牙 HID', f1d: '配对一次，直接控制 Mac。',
+        f2: '完整键盘', f2d: '快捷键、修饰键和长按退格连续删除。',
+        f3: '为日常使用设计', f3d: '可调分屏、主题、震动反馈和六种语言。',
+        privacy: '隐私政策', support: '支持', footer: '© 2026 Runzhe Du · PhoneTouchMouse'
+      },
+      'zh-Hant': {
+        title: 'PhoneTouchMouse',
+        eyebrow: 'iPhone + Mac',
+        headline: '把 iPhone 變成 Mac 的觸控板與鍵盤',
+        lead: '藍牙 HID 直連，無需電腦端軟體。完整鍵盤、快速鍵、可調分割、震動回饋和淺色/深色主題；可選 Wi-Fi 低延遲模式。',
+        f1: '藍牙 HID', f1d: '配對一次，直接控制 Mac。',
+        f2: '完整鍵盤', f2d: '快速鍵、修飾鍵和長按退格連續刪除。',
+        f3: '為日常使用設計', f3d: '可調分割、主題、震動回饋和六種語言。',
+        privacy: '隱私政策', support: '支援', footer: '© 2026 Runzhe Du · PhoneTouchMouse'
+      },
+      fr: {
+        title: 'PhoneTouchMouse',
+        eyebrow: 'iPhone + Mac',
+        headline: 'Transformez votre iPhone en trackpad et clavier Mac',
+        lead: 'HID Bluetooth, sans application côté ordinateur. Clavier complet, raccourcis, split réglable, retour haptique et thèmes clair/sombre. Mode Wi-Fi basse latence en option.',
+        f1: 'HID Bluetooth', f1d: 'Appairez une fois et contrôlez votre Mac.',
+        f2: 'Clavier complet', f2d: 'Raccourcis, touches de modification et suppression continue.',
+        f3: 'Pensé pour tous les jours', f3d: 'Split réglable, thèmes, haptique et six langues.',
+        privacy: 'Confidentialité', support: 'Assistance', footer: '© 2026 Runzhe Du · PhoneTouchMouse'
+      },
+      es: {
+        title: 'PhoneTouchMouse',
+        eyebrow: 'iPhone + Mac',
+        headline: 'Convierte tu iPhone en trackpad y teclado para Mac',
+        lead: 'HID Bluetooth, sin app en el ordenador. Teclado completo, atajos, división ajustable, respuesta háptica y temas claro/oscuro. Modo Wi-Fi de baja latencia opcional.',
+        f1: 'HID Bluetooth', f1d: 'Empareja una vez y controla tu Mac.',
+        f2: 'Teclado completo', f2d: 'Atajos, modificadores y borrado continuo.',
+        f3: 'Para el día a día', f3d: 'División ajustable, temas, háptica y seis idiomas.',
+        privacy: 'Privacidad', support: 'Soporte', footer: '© 2026 Runzhe Du · PhoneTouchMouse'
+      },
+      ar: {
+        title: 'PhoneTouchMouse',
+        eyebrow: 'iPhone + Mac',
+        headline: 'حوّل iPhone إلى لوحة تتبع ولوحة مفاتيح للـ Mac',
+        lead: 'HID عبر Bluetooth دون تطبيق على الكمبيوتر. لوحة مفاتيح كاملة واختصارات وتقسيم قابل للتعديل واستجابة لمسية وسمات فاتحة/داكنة. وضع Wi-Fi منخفض التأخير اختياري.',
+        f1: 'HID عبر Bluetooth', f1d: 'اقترن مرة واحدة وتحكّم في Mac مباشرة.',
+        f2: 'لوحة مفاتيح كاملة', f2d: 'اختصارات ومفاتيح تعديل وحذف مستمر.',
+        f3: 'مصمم للاستخدام اليومي', f3d: 'تقسيم قابل للتعديل وسمات واستجابة لمسية وست لغات.',
+        privacy: 'سياسة الخصوصية', support: 'الدعم', footer: '© 2026 Runzhe Du · PhoneTouchMouse'
+      }
+    },
+    privacy: {
+      en: {
+        title: 'PhoneTouchMouse Privacy Policy',
+        heading: 'Privacy Policy',
+        updated: 'Effective date: November 28, 2026',
+        intro: 'PhoneTouchMouse (the “App”) is provided by Runzhe Du (“we”). This policy explains how the App handles information.',
+        h1: '1. We do not collect personal data',
+        p1: 'The App does not require an account and contains no analytics, advertising, or tracking SDKs. We do not upload touches, keystrokes, pairing data, or usage history to our servers.',
+        h2: '2. Bluetooth',
+        p2: 'The App uses Bluetooth to act as a standard Bluetooth HID mouse and keyboard. The connection is established directly between your device and a nearby computer. We do not receive or store the input sent over Bluetooth.',
+        h3: '3. Local Network',
+        p3: 'Wi-Fi mode discovers and connects to a computer running the TouchMouse Agent on the same local network. It is used only when you actively scan or connect. Addresses, ports and tokens are stored on your device only.',
+        h4: '4. Camera',
+        p4: 'The camera is used only to scan a pairing QR code generated by the computer. The QR code is processed on-device; no photo is saved or uploaded.',
+        h5: '5. Local storage',
+        p5: 'The App may store connection history, device details, pairing tokens, trackpad/keyboard settings, theme and language preferences on your device. This information is not uploaded to our servers. Deleting the App removes it from the device.',
+        h6: '6. Third parties',
+        p6: 'App Store purchases and refunds are handled by Apple under Apple’s privacy policy. The App does not include third-party advertising, analytics, or data-broker SDKs.',
+        h7: '7. Children',
+        p7: 'The App does not collect personal information from children and is not directed at children for data collection.',
+        h8: '8. Policy updates',
+        p8: 'If future features change how data is handled, we will update this policy and the App Store privacy disclosure.',
+        h9: '9. Contact',
+        p9: 'For privacy questions, contact Runzhe Du at durunzhe666@gmail.com.',
+        back: '← Back to PhoneTouchMouse'
+      },
+      'zh-Hans': {
+        title: 'PhoneTouchMouse 隐私政策',
+        heading: '隐私政策',
+        updated: '生效日期：2026-11-28',
+        intro: 'PhoneTouchMouse（以下简称“本 App”）由 Runzhe Du（以下简称“我们”）提供。本政策说明本 App 如何处理信息。',
+        h1: '1. 我们不收集个人数据',
+        p1: '本 App 不需要账号，不包含分析、广告或用户追踪 SDK，不会把触控、键盘、配对信息或使用记录上传到我们的服务器。',
+        h2: '2. 蓝牙',
+        p2: '本 App 使用蓝牙将 iPhone 作为标准蓝牙 HID 鼠标/键盘。连接在本机与附近的电脑之间直接建立。我们不会接收或存储通过蓝牙传输的输入内容。',
+        h3: '3. 本地网络',
+        p3: 'Wi-Fi 模式用于发现并连接同一局域网内运行 TouchMouse Agent 的电脑。该功能只在用户主动扫描或连接时使用，连接地址、端口和令牌仅保存在本机。',
+        h4: '4. 相机',
+        p4: '相机仅用于扫描电脑端生成的配对二维码。二维码在本机识别，不会保存照片或上传图像。',
+        h5: '5. 本地存储',
+        p5: '本 App 可能在设备本地保存连接历史、设备信息、配对令牌、触控板/键盘设置、主题和语言偏好。这些内容不会上传到我们的服务器；删除 App 会删除本机数据。',
+        h6: '6. 第三方',
+        p6: 'App Store 购买和退款由 Apple 处理，适用 Apple 的隐私政策。本 App 不包含第三方广告、分析或数据经纪 SDK。',
+        h7: '7. 儿童',
+        p7: '本 App 不面向儿童收集个人信息，也不会有意收集儿童的个人数据。',
+        h8: '8. 政策更新',
+        p8: '如果未来功能变化导致数据处理方式变化，我们会更新本政策及 App Store 的隐私声明。',
+        h9: '9. 联系我们',
+        p9: '如有隐私问题，请联系 Runzhe Du：durunzhe666@gmail.com。',
+        back: '← 返回 PhoneTouchMouse'
+      },
+      'zh-Hant': {
+        title: 'PhoneTouchMouse 隱私政策',
+        heading: '隱私政策',
+        updated: '生效日期：2026-11-28',
+        intro: 'PhoneTouchMouse（以下簡稱「本 App」）由 Runzhe Du（以下簡稱「我們」）提供。本政策說明本 App 如何處理資訊。',
+        h1: '1. 我們不收集個人資料',
+        p1: '本 App 不需要帳號，不包含分析、廣告或使用者追蹤 SDK，不會把觸控、鍵盤、配對資訊或使用紀錄上傳到我們的伺服器。',
+        h2: '2. 藍牙',
+        p2: '本 App 使用藍牙將 iPhone 作為標準藍牙 HID 滑鼠/鍵盤。連線在本機與附近的電腦之間直接建立。我們不會接收或儲存透過藍牙傳輸的輸入內容。',
+        h3: '3. 本地網路',
+        p3: 'Wi-Fi 模式用於探索並連線同一區域網路內執行 TouchMouse Agent 的電腦。此功能只在使用者主動掃描或連線時使用，連線位址、連接埠和權杖僅保存在本機。',
+        h4: '4. 相機',
+        p4: '相機僅用於掃描電腦端產生的配對 QR Code。QR Code 在本機辨識，不會儲存照片或上傳影像。',
+        h5: '5. 本地儲存',
+        p5: '本 App 可能在裝置本地儲存連線歷史、裝置資訊、配對權杖、觸控板/鍵盤設定、主題和語言偏好。這些內容不會上傳到我們的伺服器；刪除 App 會刪除本機資料。',
+        h6: '6. 第三方',
+        p6: 'App Store 購買和退款由 Apple 處理，適用 Apple 的隱私政策。本 App 不包含第三方廣告、分析或資料仲介 SDK。',
+        h7: '7. 兒童',
+        p7: '本 App 不向兒童收集個人資訊，也不會有意收集兒童的個人資料。',
+        h8: '8. 政策更新',
+        p8: '如果未來功能變化導致資料處理方式變化，我們會更新本政策及 App Store 的隱私聲明。',
+        h9: '9. 聯絡我們',
+        p9: '如有隱私問題，請聯絡 Runzhe Du：durunzhe666@gmail.com。',
+        back: '← 返回 PhoneTouchMouse'
+      },
+      fr: {
+        title: 'Politique de confidentialité PhoneTouchMouse',
+        heading: 'Politique de confidentialité',
+        updated: 'Date d’effet : 28 novembre 2026',
+        intro: 'PhoneTouchMouse (l’« App ») est fournie par Runzhe Du (« nous »). Cette politique explique comment l’App traite les informations.',
+        h1: '1. Aucune collecte de données personnelles',
+        p1: 'L’App ne nécessite aucun compte et ne contient aucun SDK d’analyse, de publicité ou de suivi. Nous ne téléversons pas les touchers, les frappes, les données d’appairage ou l’historique d’utilisation sur nos serveurs.',
+        h2: '2. Bluetooth',
+        p2: 'L’App utilise Bluetooth comme souris et clavier HID Bluetooth standard. La connexion est établie directement entre votre appareil et un ordinateur proche. Nous ne recevons ni ne stockons les entrées transmises.',
+        h3: '3. Réseau local',
+        p3: 'Le mode Wi-Fi découvre et connecte un ordinateur exécutant TouchMouse Agent sur le même réseau local. Il n’est utilisé que lorsque vous lancez une recherche ou une connexion. Les adresses, ports et jetons restent sur votre appareil.',
+        h4: '4. Caméra',
+        p4: 'La caméra sert uniquement à scanner un QR code d’appairage généré par l’ordinateur. Le QR code est traité sur l’appareil ; aucune photo n’est enregistrée ni envoyée.',
+        h5: '5. Stockage local',
+        p5: 'L’App peut conserver localement l’historique, les informations de l’appareil, les jetons, les réglages du trackpad/clavier, le thème et la langue. Ces données ne sont pas téléversées. Supprimer l’App les efface.',
+        h6: '6. Tiers',
+        p6: 'Les achats et remboursements App Store sont gérés par Apple selon sa politique de confidentialité. L’App n’inclut aucun SDK publicitaire, d’analyse ou de courtage de données.',
+        h7: '7. Enfants',
+        p7: 'L’App ne collecte pas de données personnelles auprès des enfants et ne cible pas les enfants pour la collecte.',
+        h8: '8. Mises à jour',
+        p8: 'Si de futures fonctions modifient le traitement des données, nous mettrons à jour cette politique et la déclaration App Store.',
+        h9: '9. Contact',
+        p9: 'Pour toute question : Runzhe Du, durunzhe666@gmail.com.',
+        back: '← Retour à PhoneTouchMouse'
+      },
+      es: {
+        title: 'Política de privacidad de PhoneTouchMouse',
+        heading: 'Política de privacidad',
+        updated: 'Fecha de entrada en vigor: 28 de noviembre de 2026',
+        intro: 'PhoneTouchMouse (la «App») es proporcionada por Runzhe Du («nosotros»). Esta política explica cómo trata la información la App.',
+        h1: '1. No recopilamos datos personales',
+        p1: 'La App no requiere cuenta y no incluye SDK de análisis, publicidad ni seguimiento. No subimos toques, pulsaciones, datos de emparejamiento ni historial de uso a nuestros servidores.',
+        h2: '2. Bluetooth',
+        p2: 'La App usa Bluetooth como ratón y teclado HID Bluetooth estándar. La conexión se establece directamente entre tu dispositivo y un ordenador cercano. No recibimos ni almacenamos las entradas transmitidas.',
+        h3: '3. Red local',
+        p3: 'El modo Wi-Fi descubre y conecta un ordenador que ejecute TouchMouse Agent en la misma red local. Solo se usa cuando escaneas o te conectas activamente. Las direcciones, puertos y tokens se guardan solo en tu dispositivo.',
+        h4: '4. Cámara',
+        p4: 'La cámara solo se usa para escanear el código QR de emparejamiento generado por el ordenador. El QR se procesa en el dispositivo; no se guardan ni suben fotos.',
+        h5: '5. Almacenamiento local',
+        p5: 'La App puede guardar localmente historial, datos del dispositivo, tokens, ajustes del trackpad/teclado, tema e idioma. No se suben a nuestros servidores. Al borrar la App se eliminan.',
+        h6: '6. Terceros',
+        p6: 'Las compras y reembolsos de App Store los gestiona Apple según su política. La App no incluye SDK publicitarios, de análisis ni de intermediación de datos.',
+        h7: '7. Menores',
+        p7: 'La App no recopila información personal de menores ni está dirigida a ellos para recopilar datos.',
+        h8: '8. Cambios',
+        p8: 'Si futuras funciones cambian el tratamiento de datos, actualizaremos esta política y la declaración de privacidad de App Store.',
+        h9: '9. Contacto',
+        p9: 'Para preguntas de privacidad: Runzhe Du, durunzhe666@gmail.com.',
+        back: '← Volver a PhoneTouchMouse'
+      },
+      ar: {
+        title: 'سياسة خصوصية PhoneTouchMouse',
+        heading: 'سياسة الخصوصية',
+        updated: 'تاريخ السريان: 28 نوفمبر 2026',
+        intro: 'يُقدّم PhoneTouchMouse («التطبيق») من Runzhe Du («نحن»). توضح هذه السياسة كيفية تعامل التطبيق مع المعلومات.',
+        h1: '1. لا نجمع بيانات شخصية',
+        p1: 'لا يتطلب التطبيق حسابًا ولا يتضمن حِزم تحليلات أو إعلانات أو تتبّع. لا نرفع اللمسات أو ضغطات المفاتيح أو بيانات الاقتران أو سجل الاستخدام إلى خوادمنا.',
+        h2: '2. Bluetooth',
+        p2: 'يستخدم التطبيق Bluetooth ليعمل كفأرة ولوحة مفاتيح HID قياسية. يُنشأ الاتصال مباشرة بين جهازك وكمبيوتر قريب. لا نتلقى أو نخزّن المدخلات المرسلة.',
+        h3: '3. الشبكة المحلية',
+        p3: 'يكتشف وضع Wi-Fi كمبيوترًا يشغّل TouchMouse Agent على الشبكة المحلية ويتصل به. يُستخدم فقط عند بدء الفحص أو الاتصال. تبقى العناوين والمنافذ والرموز على جهازك.',
+        h4: '4. الكاميرا',
+        p4: 'تُستخدم الكاميرا فقط لمسح رمز QR للاقتران الذي ينشئه الكمبيوتر. تتم معالجة الرمز على الجهاز؛ لا تُحفظ صور أو تُرفع.',
+        h5: '5. التخزين المحلي',
+        p5: 'قد يحفظ التطبيق محليًا سجل الاتصال ومعلومات الجهاز والرموز وإعدادات لوحة التتبع/المفاتيح والسمة واللغة. لا تُرفع إلى خوادمنا، وتُحذف بحذف التطبيق.',
+        h6: '6. الأطراف الثالثة',
+        p6: 'تتولى Apple عمليات الشراء والاسترداد في App Store وفق سياستها. لا يتضمن التطبيق حِزم إعلانات أو تحليلات أو وساطة بيانات.',
+        h7: '7. الأطفال',
+        p7: 'لا يجمع التطبيق معلومات شخصية من الأطفال وليس موجّهًا لهم لجمع البيانات.',
+        h8: '8. تحديثات السياسة',
+        p8: 'إذا غيّرت ميزات مستقبلية طريقة معالجة البيانات، سنحدّث هذه السياسة وإفصاح الخصوصية في App Store.',
+        h9: '9. التواصل',
+        p9: 'لأسئلة الخصوصية: Runzhe Du، durunzhe666@gmail.com.',
+        back: '← العودة إلى PhoneTouchMouse'
+      }
+    },
+    support: {
+      en: {
+        title: 'PhoneTouchMouse Support',
+        heading: 'Support',
+        reqTitle: 'Requirements',
+        req1: 'iPhone with iOS 15 or later.',
+        req2: 'Bluetooth mode: a computer supporting standard Bluetooth HID (verified with macOS).',
+        req3: 'Wi-Fi mode: TouchMouse Agent on a Mac and both devices on the same local network.',
+        btTitle: 'Bluetooth setup',
+        bt1: 'Open PhoneTouchMouse and keep it in the foreground.',
+        bt2: 'In macOS System Settings → Bluetooth, pair “TMouse”.',
+        bt3: 'Move a finger on the trackpad, tap to click, or use the on-screen keyboard.',
+        btFix: 'If the Mac cannot find the iPhone: move them closer, toggle iPhone Bluetooth, disconnect and start advertising again in the app, and make sure no other computer is using the HID connection.',
+        wifiTitle: 'Wi-Fi setup',
+        wifi1: 'Run TouchMouse Agent on the Mac.',
+        wifi2: 'Connect the iPhone and Mac to the same Wi-Fi.',
+        wifi3: 'Tap scan in the app’s Wi-Fi section and allow Local Network access.',
+        wifi4: 'Select the computer and connect.',
+        wifiFix: 'If no computer appears: check AP isolation/guest networks, allow the Agent ports through the Mac firewall, or use the iPhone hotspot.',
+        permTitle: 'Permissions',
+        perm1: 'Bluetooth: act as a HID mouse and keyboard.',
+        perm2: 'Local Network: discover the computer for Wi-Fi mode only.',
+        perm3: 'Camera: optional QR pairing only.',
+        permNote: 'Declining Local Network or Camera does not affect Bluetooth mode.',
+        privacyTitle: 'Privacy',
+        privacyText: 'PhoneTouchMouse requires no account, collects no analytics and does not track you. See the privacy policy for details.',
+        contactTitle: 'Contact',
+        contactText: 'Runzhe Du · durunzhe666@gmail.com',
+        back: '← Back to PhoneTouchMouse'
+      },
+      'zh-Hans': {
+        title: 'PhoneTouchMouse 支持',
+        heading: '支持',
+        reqTitle: '系统要求',
+        req1: 'iPhone，iOS 15 或更高版本。',
+        req2: '蓝牙模式：支持标准蓝牙 HID 的电脑（Mac 已验证）。',
+        req3: 'Wi-Fi 模式：Mac 端 TouchMouse Agent，且手机与电脑在同一局域网。',
+        btTitle: '蓝牙连接',
+        bt1: '打开 PhoneTouchMouse，保持 App 在前台。',
+        bt2: '在 Mac 的“系统设置 → 蓝牙”中连接「TMouse」。',
+        bt3: '在手机上移动手指、点按，或使用屏幕键盘。',
+        btFix: '如果 Mac 搜不到：靠近一些、关闭再打开 iPhone 蓝牙、在 App 里断开后重新开始广播，并确认没有其他电脑占用同一个 HID 连接。',
+        wifiTitle: 'Wi-Fi 连接',
+        wifi1: '在 Mac 上运行 TouchMouse Agent。',
+        wifi2: '手机与 Mac 连接同一个 Wi-Fi。',
+        wifi3: '在 App 的 Wi-Fi 区域点扫描，允许本地网络权限。',
+        wifi4: '选择电脑并连接。',
+        wifiFix: '如果搜不到电脑：检查 AP 隔离/访客网络、在 Mac 防火墙放行 Agent 端口，或改用手机热点。',
+        permTitle: '权限',
+        perm1: '蓝牙：把手机作为 HID 键鼠。',
+        perm2: '本地网络：仅 Wi-Fi 模式发现电脑。',
+        perm3: '相机：仅扫码配对。',
+        permNote: '拒绝本地网络或相机不影响蓝牙模式。',
+        privacyTitle: '隐私',
+        privacyText: 'PhoneTouchMouse 不需要账号，不收集分析数据，不做广告追踪。详见隐私政策。',
+        contactTitle: '联系',
+        contactText: 'Runzhe Du · durunzhe666@gmail.com',
+        back: '← 返回 PhoneTouchMouse'
+      },
+      'zh-Hant': {
+        title: 'PhoneTouchMouse 支援',
+        heading: '支援',
+        reqTitle: '系統需求',
+        req1: 'iPhone，iOS 15 或更高版本。',
+        req2: '藍牙模式：支援標準藍牙 HID 的電腦（Mac 已驗證）。',
+        req3: 'Wi-Fi 模式：Mac 端 TouchMouse Agent，且手機與電腦在同一區域網路。',
+        btTitle: '藍牙連線',
+        bt1: '開啟 PhoneTouchMouse，保持 App 在前景。',
+        bt2: '在 Mac 的「系統設定 → 藍牙」中連接「TMouse」。',
+        bt3: '在手機上移動手指、點按，或使用螢幕鍵盤。',
+        btFix: '如果 Mac 找不到：靠近一些、關閉再開啟 iPhone 藍牙、在 App 裡中斷後重新開始廣播，並確認沒有其他電腦占用同一個 HID 連線。',
+        wifiTitle: 'Wi-Fi 連線',
+        wifi1: '在 Mac 上執行 TouchMouse Agent。',
+        wifi2: '手機與 Mac 連線同一個 Wi-Fi。',
+        wifi3: '在 App 的 Wi-Fi 區域點掃描，允許本地網路權限。',
+        wifi4: '選擇電腦並連線。',
+        wifiFix: '如果找不到電腦：檢查 AP 隔離/訪客網路、在 Mac 防火牆放行 Agent 連接埠，或改用 iPhone 熱點。',
+        permTitle: '權限',
+        perm1: '藍牙：把手機作為 HID 鍵鼠。',
+        perm2: '本地網路：僅 Wi-Fi 模式探索電腦。',
+        perm3: '相機：僅掃碼配對。',
+        permNote: '拒絕本地網路或相機不影響藍牙模式。',
+        privacyTitle: '隱私',
+        privacyText: 'PhoneTouchMouse 不需要帳號，不收集分析資料，不做廣告追蹤。詳見隱私政策。',
+        contactTitle: '聯絡',
+        contactText: 'Runzhe Du · durunzhe666@gmail.com',
+        back: '← 返回 PhoneTouchMouse'
+      },
+      fr: {
+        title: 'Assistance PhoneTouchMouse',
+        heading: 'Assistance',
+        reqTitle: 'Configuration requise',
+        req1: 'iPhone sous iOS 15 ou version ultérieure.',
+        req2: 'Mode Bluetooth : ordinateur compatible HID Bluetooth standard (vérifié avec macOS).',
+        req3: 'Mode Wi-Fi : TouchMouse Agent sur Mac et les deux appareils sur le même réseau local.',
+        btTitle: 'Configuration Bluetooth',
+        bt1: 'Ouvrez PhoneTouchMouse et gardez-le au premier plan.',
+        bt2: 'Dans Réglages Système macOS → Bluetooth, appairez « TMouse ».',
+        bt3: 'Déplacez un doigt sur le trackpad, touchez pour cliquer ou utilisez le clavier à l’écran.',
+        btFix: 'Si le Mac ne trouve pas l’iPhone : rapprochez-les, désactivez/réactivez le Bluetooth, déconnectez puis relancez la diffusion, et vérifiez qu’aucun autre ordinateur n’utilise la connexion HID.',
+        wifiTitle: 'Configuration Wi-Fi',
+        wifi1: 'Lancez TouchMouse Agent sur le Mac.',
+        wifi2: 'Connectez l’iPhone et le Mac au même Wi-Fi.',
+        wifi3: 'Touchez Rechercher dans la section Wi-Fi et autorisez le réseau local.',
+        wifi4: 'Sélectionnez l’ordinateur et connectez-vous.',
+        wifiFix: 'Si aucun ordinateur n’apparaît : vérifiez l’isolation AP/le réseau invité, autorisez les ports de l’Agent dans le pare-feu du Mac, ou utilisez le partage de connexion.',
+        permTitle: 'Autorisations',
+        perm1: 'Bluetooth : agir comme souris et clavier HID.',
+        perm2: 'Réseau local : découvrir l’ordinateur en mode Wi-Fi uniquement.',
+        perm3: 'Caméra : appairage QR facultatif uniquement.',
+        permNote: 'Refuser le réseau local ou la caméra ne bloque pas le mode Bluetooth.',
+        privacyTitle: 'Confidentialité',
+        privacyText: 'PhoneTouchMouse ne nécessite aucun compte, ne collecte aucune analyse et ne vous suit pas. Voir la politique de confidentialité.',
+        contactTitle: 'Contact',
+        contactText: 'Runzhe Du · durunzhe666@gmail.com',
+        back: '← Retour à PhoneTouchMouse'
+      },
+      es: {
+        title: 'Soporte de PhoneTouchMouse',
+        heading: 'Soporte',
+        reqTitle: 'Requisitos',
+        req1: 'iPhone con iOS 15 o posterior.',
+        req2: 'Modo Bluetooth: ordenador compatible con HID Bluetooth estándar (verificado con macOS).',
+        req3: 'Modo Wi-Fi: TouchMouse Agent en el Mac y ambos dispositivos en la misma red local.',
+        btTitle: 'Configuración Bluetooth',
+        bt1: 'Abre PhoneTouchMouse y mantenla en primer plano.',
+        bt2: 'En Ajustes del Sistema de macOS → Bluetooth, empareja «TMouse».',
+        bt3: 'Mueve un dedo en el trackpad, toca para hacer clic o usa el teclado en pantalla.',
+        btFix: 'Si el Mac no encuentra el iPhone: acerca los dispositivos, apaga y enciende el Bluetooth, desconecta y vuelve a iniciar el anuncio, y comprueba que ningún otro ordenador use la conexión HID.',
+        wifiTitle: 'Configuración Wi-Fi',
+        wifi1: 'Ejecuta TouchMouse Agent en el Mac.',
+        wifi2: 'Conecta el iPhone y el Mac al mismo Wi-Fi.',
+        wifi3: 'Toca buscar en la sección Wi-Fi y permite la red local.',
+        wifi4: 'Selecciona el ordenador y conéctate.',
+        wifiFix: 'Si no aparece ningún ordenador: revisa el aislamiento AP/red de invitados, permite los puertos del Agent en el firewall del Mac o usa el punto de acceso del iPhone.',
+        permTitle: 'Permisos',
+        perm1: 'Bluetooth: actuar como ratón y teclado HID.',
+        perm2: 'Red local: descubrir el ordenador solo en modo Wi-Fi.',
+        perm3: 'Cámara: solo para emparejamiento QR opcional.',
+        permNote: 'Rechazar Red local o Cámara no afecta al modo Bluetooth.',
+        privacyTitle: 'Privacidad',
+        privacyText: 'PhoneTouchMouse no requiere cuenta, no recopila analíticas y no te rastrea. Consulta la política de privacidad.',
+        contactTitle: 'Contacto',
+        contactText: 'Runzhe Du · durunzhe666@gmail.com',
+        back: '← Volver a PhoneTouchMouse'
+      },
+      ar: {
+        title: 'دعم PhoneTouchMouse',
+        heading: 'الدعم',
+        reqTitle: 'المتطلبات',
+        req1: 'iPhone بنظام iOS 15 أو أحدث.',
+        req2: 'وضع Bluetooth: كمبيوتر يدعم HID Bluetooth القياسي (تم التحقق مع macOS).',
+        req3: 'وضع Wi-Fi: تشغيل TouchMouse Agent على Mac والجهازان على الشبكة المحلية نفسها.',
+        btTitle: 'إعداد Bluetooth',
+        bt1: 'افتح PhoneTouchMouse وأبقه في المقدمة.',
+        bt2: 'في إعدادات نظام macOS → Bluetooth، اقترن بـ «TMouse».',
+        bt3: 'حرّك إصبعًا على لوحة التتبع، انقر أو استخدم لوحة المفاتيح على الشاشة.',
+        btFix: 'إذا لم يجد Mac الـ iPhone: قرّبهما، أعد تشغيل Bluetooth، اقطع الاتصال ثم أعد البث، وتأكد من عدم استخدام كمبيوتر آخر لاتصال HID.',
+        wifiTitle: 'إعداد Wi-Fi',
+        wifi1: 'شغّل TouchMouse Agent على Mac.',
+        wifi2: 'وصّل iPhone والـ Mac بالشبكة نفسها.',
+        wifi3: 'اضغط بحث في قسم Wi-Fi واسمح بالشبكة المحلية.',
+        wifi4: 'اختر الكمبيوتر واتصل.',
+        wifiFix: 'إذا لم يظهر كمبيوتر: تحقق من عزل AP/شبكة الضيوف، واسمح بمنافذ Agent في جدار حماية Mac، أو استخدم نقطة اتصال iPhone.',
+        permTitle: 'الأذونات',
+        perm1: 'Bluetooth: العمل كفأرة ولوحة مفاتيح HID.',
+        perm2: 'الشبكة المحلية: اكتشاف الكمبيوتر في وضع Wi-Fi فقط.',
+        perm3: 'الكاميرا: لاقتران QR الاختياري فقط.',
+        permNote: 'رفض الشبكة المحلية أو الكاميرا لا يؤثر على وضع Bluetooth.',
+        privacyTitle: 'الخصوصية',
+        privacyText: 'لا يتطلب PhoneTouchMouse حسابًا ولا يجمع تحليلات ولا يتتبعك. راجع سياسة الخصوصية.',
+        contactTitle: 'التواصل',
+        contactText: 'Runzhe Du · durunzhe666@gmail.com',
+        back: '← العودة إلى PhoneTouchMouse'
+      }
+    }
+  };
+
+  const normalize = (raw) => {
+    if (!raw) return 'en';
+    const v = String(raw).toLowerCase();
+    if (v.startsWith('zh')) return /tw|hk|hant/.test(v) ? 'zh-Hant' : 'zh-Hans';
+    if (v.startsWith('fr')) return 'fr';
+    if (v.startsWith('es')) return 'es';
+    if (v.startsWith('ar')) return 'ar';
+    return 'en';
+  };
+  const detect = () => {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (q) return normalize(q);
+    const stored = localStorage.getItem('ptm-lang');
+    if (stored) return normalize(stored);
+    return normalize((navigator.languages && navigator.languages[0]) || navigator.language);
+  };
+  const select = document.getElementById('lang');
+  for (const [code, label] of LANGS) {
+    const opt = document.createElement('option');
+    opt.value = code;
+    opt.textContent = label;
+    select.appendChild(opt);
+  }
+  const apply = (lang) => {
+    const page = T[PAGE] || T.home;
+    const dict = page[lang] || page.en;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = dict.title;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.dataset.i18n;
+      const value = dict[key] ?? (NAV[lang] && NAV[lang][key]);
+      if (value != null) el.textContent = value;
+    });
+    select.value = lang;
+    localStorage.setItem('ptm-lang', lang);
+    const url = new URL(location.href);
+    url.searchParams.set('lang', lang);
+    history.replaceState(null, '', url);
+  };
+  select.addEventListener('change', () => apply(select.value));
+  apply(detect());
+})();
