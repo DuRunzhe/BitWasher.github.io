@@ -170,67 +170,7 @@
   .toc-box .toc-tree a:hover { color: #007aff; text-decoration: underline; }
 
 
-  /* Lightbox 图片弹窗(点击看大图) - 恢复自 5487d0a */
-  .lightbox-overlay {
-    display: none;
-    position: fixed;
-    top: 0; left: 0;
-    width: 100vw; height: 100vh;
-    background: rgba(0, 0, 0, 0.92);
-    z-index: 9999;
-    align-items: center;
-    justify-content: center;
-    cursor: zoom-out;
-    padding: 20px;
-    overflow: hidden;  /* fit 模式不滚动,full 模式才滚 */
-  }
-  .lightbox-overlay.active { display: flex; }
-  .lightbox-overlay.full { overflow: auto; align-items: flex-start; }
-  /* Stepped zoom: fit = 适狱,full = 原始尺寸 */
-  .lightbox-overlay img {
-    object-fit: contain;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
-    border-radius: 6px;
-    transition: max-width 0.25s ease, max-height 0.25s ease, cursor 0.15s;
-  }
-  .lightbox-overlay .lightbox-img-fit {
-    max-width: 90vw;
-    max-height: 85vh;
-    width: auto;
-    height: auto;
-    cursor: zoom-in;
-  }
-  .lightbox-overlay .lightbox-img-full {
-    max-width: none;
-    max-height: none;
-    width: auto;
-    height: auto;
-    cursor: zoom-out;
-  }
-  .lightbox-caption {
-    position: fixed;  /* full 模式下不要 absolute 跟着滚 */
-    top: 20px; left: 50%;
-    transform: translateX(-50%);
-    color: #fff;
-    font-size: 14px;
-    background: rgba(0,0,0,0.5);
-    padding: 6px 16px;
-    border-radius: 20px;
-    pointer-events: none;
-    z-index: 1;
-  }
-  .lightbox-close-hint {
-    position: fixed;
-    bottom: 20px; left: 50%;
-    transform: translateX(-50%);
-    color: rgba(255,255,255,0.7);
-    font-size: 13px;
-    pointer-events: none;
-    z-index: 1;
-  }
-  a.lightbox-link { text-decoration: none; }
-  a.lightbox-link img { transition: transform 0.2s ease; }
-  a.lightbox-link:hover img { transform: scale(1.05); }
+  
 </style>
 <style>
   h2, h3 { scroll-margin-top: 24px; }
@@ -249,1906 +189,946 @@
 <div class="container">
 
 <h1>🏍️ 摩托车选购指南（精简版）</h1>
-<p class="subtitle">v4.0 · 2026-12-12 按用途重构：删除重复参数与未核实信息，保留版本边际价值分析</p>
+<p class="subtitle">车型、价格、版本决策全保留；删重复参数与未核实信息</p>
 <p class="meta">先看「一分钟决策表」锁定 2-3 个候选，再看各章买点/坑点，最后决定买哪个版本。</p>
 
-<p><strong>更新时间</strong>：2026-12-12 · <strong>整理原则</strong>：只保留影响「买哪台、买哪个版本」的信息。参数以官方/车友实测为准，未核实的数据不再收录。</p>
+<p><strong>2026-12-12 · v4.1</strong> ｜ 只留影响「买哪台、买哪个版本」的信息；价格以北京门店/指导价为准。</p>
 <blockquote>
-<p><strong>怎么用</strong>：先看下面的决策表锁定 2-3 个候选 → 到对应章节看「买点/坑点」→ 最后看版本边际价值，决定加不加钱。</p>
+<p>用法：决策表锁定 2-3 台 → 看各章「结论」→ 用版本表决定加不加钱。</p>
 </blockquote>
-<hr>
 <h2 id="一分钟决策表">🎯 一分钟决策表</h2>
 <table>
 <thead>
 <tr>
-<th>你的场景</th>
+<th>场景</th>
 <th>首选</th>
-<th>价格</th>
-<th>备选 / 说明</th>
+<th>价</th>
+<th>备选</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>已有跨骑，加一台通勤踏板</td>
-<td><strong>NS150ES STD</strong></td>
-<td>¥13,380</td>
-<td>NWT150 标配 ¥14,980（要 28L 座桶）</td>
+<td>通勤踏板</td>
+<td>NS150ES STD</td>
+<td>13,380</td>
+<td>NWT150 标配 14,980</td>
 </tr>
 <tr>
-<td>万元内 125，能放全盔</td>
-<td><strong>NWT125 ABS 版</strong></td>
-<td>¥9,880</td>
-<td>雅迪 G18（电自）¥2,699，座桶 32L</td>
+<td>万元内 125/全盔</td>
+<td>NWT125 ABS</td>
+<td>9,880</td>
+<td>雅迪 G18 2,699</td>
 </tr>
 <tr>
-<td>1 万出头入门复古</td>
-<td><strong>CGX150 标准版</strong></td>
-<td>¥10,080</td>
-<td>大脚怪全地形 ¥14,580（攀爬风）</td>
+<td>入门复古</td>
+<td>CGX150 标准</td>
+<td>10,080</td>
+<td>大脚怪 14,580</td>
 </tr>
 <tr>
-<td>2-3 万中排 ADV</td>
-<td><strong>NX400 标准版</strong></td>
-<td>¥29,980</td>
-<td>450MT 三箱 ¥32,580（更硬派）</td>
+<td>2-3 万 ADV</td>
+<td>NX400 标准</td>
+<td>29,980</td>
+<td>450MT 三箱 32,580</td>
 </tr>
 <tr>
-<td>3-4 万长途摩旅</td>
-<td><strong>TRK 552X 2026 探险版</strong></td>
-<td>¥33,880</td>
-<td>NX500 E-Clutch ¥33,480（更省心）</td>
+<td>长途摩旅</td>
+<td>TRK552X 2026</td>
+<td>33,880</td>
+<td>NX500 E-Clutch 33,480</td>
 </tr>
 <tr>
-<td>真玩越野</td>
-<td><strong>凯越 450Rally 低座</strong></td>
-<td>¥43,800</td>
-<td>KLX230 ¥37,800（更轻但更贵）</td>
+<td>真越野</td>
+<td>450Rally 低座</td>
+<td>43,800</td>
+<td>KLX230 37,800</td>
 </tr>
 <tr>
-<td>北京电摩（E 照/京 B）</td>
-<td><strong>极核 AE4 Max2</strong></td>
-<td>¥6,799</td>
-<td>九号 M3 95C MAX ¥6,299（30L 座桶）</td>
+<td>京 B 电摩</td>
+<td>极核 AE4 Max2</td>
+<td>6,799</td>
+<td>M3 95C MAX 6,299</td>
 </tr>
 <tr>
-<td>北京电自（免驾照/进四环）</td>
-<td><strong>九号 FZ3 110</strong></td>
-<td>¥4,699</td>
-<td>小牛 U3 Citi ¥6,299（续航更长）</td>
+<td>进四环电自</td>
+<td>九号 FZ3 110</td>
+<td>4,699</td>
+<td>小牛 U3 6,299</td>
 </tr>
 </tbody></table>
-<hr>
-<h2 id="知识澄清只留影响决策的">📚 知识澄清（只留影响决策的）</h2>
-<h3 id="卤素-vs-LED">卤素 vs LED</h3>
-<table>
-<thead>
-<tr>
-<th>维度</th>
-<th>卤素</th>
-<th>LED</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>亮度</td>
-<td>600-1000 lm</td>
-<td>1500-3000+ lm</td>
-</tr>
-<tr>
-<td>雨雾穿透</td>
-<td>✅ 暖黄更好</td>
-<td>⚠️ 冷白漫反射</td>
-</tr>
-<tr>
-<td>寿命/能耗</td>
-<td>500-1000h / 55W</td>
-<td>10000h+ / 20-30W</td>
-</tr>
-<tr>
-<td>复古感</td>
-<td>✅ 真复古</td>
-<td>❌ 偏现代</td>
-</tr>
-</tbody></table>
-<p><strong>结论</strong>：复古车选卤素不是减配，是风格选择；夜路多就改 3000K 暖白 LED 透镜（¥200-500），兼顾穿透和亮度。</p>
-<h3 id="北京两轮路权先看这个方向别错">北京两轮路权（先看这个，方向别错）</h3>
-<table>
-<thead>
-<tr>
-<th>类型</th>
-<th>牌照/驾照</th>
-<th>关键限制</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>新国标电动自行车</td>
-<td>绿牌，免驾照</td>
-<td>≤25km/h、≤400W、≤55kg、48V、必须有脚踏</td>
-</tr>
-<tr>
-<td>电动轻便摩托车</td>
-<td>蓝牌，F 照</td>
-<td>属机动车，京 B 不得进四环（不含辅路）</td>
-</tr>
-<tr>
-<td>电动摩托车</td>
-<td>黄牌，E 照</td>
-<td>同上；二三四五环主路全天禁摩，长安街五棵松—四惠禁行</td>
-</tr>
-<tr>
-<td>燃油摩托车</td>
-<td>京 B 黄牌</td>
-<td>同上；外地户籍上京 B，居住证地址须在远郊区县（顺义在内）</td>
-</tr>
-</tbody></table>
-<p><strong>结论</strong>：要进四环只能选新国标电自，别指望 50km/h；要性能就接受 E 照 + 京 B 的限制。</p>
-<h3 id="购置税">购置税</h3>
-<p>150cc 及以下摩托车免征购置税。150cc 以上按不含税车价约 10% 计，落地价要另加。</p>
-<h3 id="版本选择的第一性原则">版本选择的第一性原则</h3>
-<p><strong>只为「原厂才有 / 后装更贵 / 涉及安全」的配置加钱</strong>：</p>
+<h2 id="知识澄清">📚 知识澄清</h2>
+<p><strong>卤素 vs LED</strong>：卤素 600-1000lm，暖黄雨雾穿透好、复古味正；LED 1500-3000lm，亮且耐用但冷白散。复古车不必改，夜路多改 3000K 透镜 ¥200-500。</p>
+<p><strong>北京路权</strong>：</p>
 <ul>
-<li>值得加：ABS/TCS、E-Clutch、气囊减震、原厂三箱、毫米波雷达、原厂记录仪</li>
-<li>不值得加：配色、贴花、镀铬件、纯外观特别版</li>
+<li>电自绿牌免照：≤25km/h、≤400W、≤55kg、48V、有脚踏。</li>
+<li>电轻摩蓝牌 F 照：机动车，京 B 不进四环（不含辅路）。</li>
+<li>电摩黄牌 E 照：同上；二三四五环主路全天禁摩，长安街五棵松-四惠禁行。</li>
+<li>燃油京 B：同上；外地户籍居住证地址须在远郊（顺义在内）。</li>
 </ul>
-<hr>
-<h2 id="复古跨骑-巡航6-款">🏍️ 复古跨骑 / 巡航（6 款）</h2>
-<blockquote>
-<p>定位：城市代步 + 复古颜值，不追求长途和越野。共同硬指标：座高 ≤ 800mm、整备 ≤ 190kg。</p>
-</blockquote>
+<p><strong>购置税/版本</strong>：150cc 及以下免购置税。版本只为 ABS/TCS、E-Clutch、气囊减震、原厂三箱、毫米波雷达加钱；配色、贴花、镀铬不加。</p>
+<h2 id="复古跨骑-巡航">🏍️ 复古跨骑 / 巡航</h2>
 <table>
 <thead>
 <tr>
 <th>车型</th>
-<th>价格</th>
-<th>动力</th>
-<th>重量 / 座高</th>
-<th>关键配置</th>
-<th>一句话</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>五羊本田 CGX150</strong></td>
-<td>¥10,080-11,680</td>
-<td>8.8kW/12.5N·m</td>
-<td>125kg / 740mm</td>
-<td>单前 ABS、卤素灯、10L</td>
-<td>最便宜的真复古，新手/小个子首选</td>
-</tr>
-<tr>
-<td><strong>轻骑 大脚怪</strong></td>
-<td>¥14,580-15,980</td>
-<td>250cc 级</td>
-<td>— / —</td>
-<td>卤素灯、14L、攀爬设定</td>
-<td>英伦攀爬风，雨雾穿透好，配置偏素</td>
-</tr>
-<tr>
-<td><strong>升仕 350GK</strong></td>
-<td>¥15,800-22,800</td>
-<td>29kW/32.8N·m</td>
-<td>188kg / 795mm</td>
-<td>LED、17L、高转机</td>
-<td>6 款动力最强，但偏现代街车</td>
-</tr>
-<tr>
-<td><strong>春风 250CL-X</strong></td>
-<td>¥18,980</td>
-<td>20.5kW/22N·m</td>
-<td>155kg / 795mm</td>
-<td>单前 ABS、滑动离合、TFT</td>
-<td>均衡好骑，X 大灯颜值在线</td>
-</tr>
-<tr>
-<td><strong>Honda CL300</strong></td>
-<td>~¥19,000</td>
-<td>19.2kW/26.3N·m</td>
-<td>172kg / 790mm</td>
-<td>双通道 ABS、低扭好</td>
-<td>本田 Scrambler，真正的低扭机</td>
-</tr>
-<tr>
-<td><strong>贝纳利 幼狮 250</strong></td>
-<td>¥19,800-22,000</td>
-<td>20.5kW/23N·m</td>
-<td>164kg / 760mm</td>
-<td>双通道 ABS、TFT</td>
-<td>意系肌肉，已停产，二手 1.5-1.8 万</td>
-</tr>
-</tbody></table>
-<p><strong>买点 / 坑点</strong></p>
-<ul>
-<li><strong>CGX150</strong>：125kg + 740mm 座高是同级最低门槛；缺点是单前 ABS、标准版非真空胎、70km/h 车把轻抖。</li>
-<li><strong>大脚怪</strong>：唯一卤素 + 14L 油箱，复古味最正；动力和配置数据缺失，买前确认年份和库存。</li>
-<li><strong>350GK</strong>：32.8N·m、推重比同级第一，但 7500rpm 才出峰值，是典型高转机，市区低扭一般。</li>
-<li><strong>CL300</strong>：26.3N·m@6250rpm，6 款里低扭最好；极速 126km/h，高速巡航不是强项。</li>
-<li><strong>幼狮 250</strong>：座高 760mm 友好，但 4000-5000rpm 有共振，油耗 4.5-5.6L 偏高。</li>
-</ul>
-<h3 id="版本边际价值">💰 版本边际价值</h3>
-<table>
-<thead>
-<tr>
-<th>车型</th>
-<th>升级</th>
-<th>差价</th>
-<th>得到什么</th>
+<th>价</th>
+<th>决策要点</th>
 <th>结论</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>CGX150</td>
-<td>标准 → 边包</td>
-<td>+1,400</td>
-<td>边包 + 真空胎</td>
-<td>🐔 后装 ¥600-800，偏贵</td>
+<td>五羊本田 CGX150</td>
+<td>10,080-11,680</td>
+<td>125kg/座740/单前ABS/卤素</td>
+<td>最便宜真复古，新手首选；买标准</td>
 </tr>
 <tr>
-<td>CGX150</td>
-<td>边包 → 特别</td>
-<td>+200</td>
-<td>三色涂装 + 红车架</td>
-<td>🐔 纯外观，鸡肋</td>
+<td>轻骑 大脚怪</td>
+<td>14,580-15,980</td>
+<td>14L/卤素/攀爬</td>
+<td>复古味最正；动力配置素</td>
 </tr>
 <tr>
-<td>大脚怪</td>
-<td>全地形 → 林道</td>
-<td>+600</td>
-<td>越野胎 + 升高避震</td>
-<td>⚠️ 按用途选，差价小</td>
+<td>升仕 350GK</td>
+<td>15,800-22,800</td>
+<td>29kW/188kg/高转</td>
+<td>动力最强但偏街车；买中配</td>
 </tr>
 <tr>
-<td>350GK</td>
-<td>标配 → 中配</td>
-<td>+2,000-3,000</td>
-<td>T-BOX + 智能系统</td>
-<td>🔥 划算，升仕的智能是核心</td>
+<td>春风 250CL-X</td>
+<td>18,980</td>
+<td>155kg/滑动离合/TFT</td>
+<td>均衡好骑，单版本</td>
 </tr>
 <tr>
-<td>350GK</td>
-<td>中配 → 高配</td>
-<td>+2,000-3,000</td>
-<td>制动升级 + 排气</td>
-<td>⚠️ 按需</td>
+<td>Honda CL300</td>
+<td>~19,000</td>
+<td>19.2kW/172kg/低扭</td>
+<td>低扭最好，品牌稳</td>
 </tr>
 <tr>
-<td>350GK</td>
-<td>高配 → 顶配</td>
-<td>+2,000</td>
-<td>贴花/边包</td>
-<td>🐔 纯外观，不推荐</td>
+<td>贝纳利 幼狮250</td>
+<td>19,800-22,000</td>
+<td>164kg/座760/已停产</td>
+<td>二手 1.5-1.8 万捡漏</td>
 </tr>
 </tbody></table>
-<p><strong>结论</strong>：CGX150 买标准版；大脚怪按用途；350GK 买中配；CL300/250CL-X 单版本闭眼买；幼狮优先二手准新。</p>
-<hr>
-<h2 id="入门级-ADV150-300cc11-款">🏍️ 入门级 ADV（150-300cc，11 款）</h2>
-<blockquote>
-<p>定位：预算 1-4 万，新手/通勤为主、偶尔林道。真越野看离地和重量，通勤看座高和油箱。</p>
-</blockquote>
+<p><strong>版本</strong>：</p>
 <table>
 <thead>
 <tr>
-<th>车型</th>
-<th>价格</th>
-<th>动力</th>
-<th>重量 / 座高</th>
-<th>油箱 / 续航</th>
-<th>离地</th>
-<th>一句话</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>豪爵 NK150</strong></td>
-<td>¥11,000-12,000</td>
-<td>9.1kW/12.7N·m</td>
-<td>137kg / 835mm</td>
-<td>12.9L</td>
-<td>244mm</td>
-<td>最便宜的林道练习车</td>
-</tr>
-<tr>
-<td><strong>豪爵 DL150</strong></td>
-<td>¥14,680（老款库存）</td>
-<td>9.3kW/12.7N·m</td>
-<td>148kg / 795mm</td>
-<td>13L</td>
-<td>160mm</td>
-<td>入门小拉力，真空胎+ABS</td>
-</tr>
-<tr>
-<td><strong>五羊本田 CB190X 猛鸷</strong></td>
-<td>¥14,480</td>
-<td>12kW/15.4N·m</td>
-<td>150kg / 790mm</td>
-<td>14L / ~600km</td>
-<td>160mm</td>
-<td>合资最便宜的大油箱入门拉力</td>
-</tr>
-<tr>
-<td><strong>贝纳利 BKX250</strong></td>
-<td>¥15,980 / 16,980</td>
-<td>20.5kW/22.5N·m</td>
-<td>149kg / 870mm</td>
-<td>12L</td>
-<td>250mm</td>
-<td>入门硬派，比 DL250 轻 47kg</td>
-</tr>
-<tr>
-<td><strong>新大洲本田 CRF190L</strong></td>
-<td>¥17,389</td>
-<td>11.5kW/14N·m</td>
-<td>140kg / 830mm</td>
-<td>12L / 570km</td>
-<td>241mm</td>
-<td>合资最便宜，续航最长</td>
-</tr>
-<tr>
-<td><strong>贝纳利 TRK 251</strong></td>
-<td>¥19,800-21,800</td>
-<td>18kW/21N·m</td>
-<td>180kg / 800mm</td>
-<td>14L</td>
-<td>180mm</td>
-<td>意系颜值，座高最低</td>
-</tr>
-<tr>
-<td><strong>无极 300GY Rally</strong></td>
-<td>¥23,600</td>
-<td>21kW/25N·m</td>
-<td>149kg / 850mm</td>
-<td>11L</td>
-<td>235mm</td>
-<td>国产 300 级动力王</td>
-</tr>
-<tr>
-<td><strong>铃木 DL250 2026</strong></td>
-<td>¥19,880（三箱 ¥20,980）</td>
-<td>18.4kW/23.4N·m</td>
-<td>196kg / 795mm</td>
-<td>17.3L / 500km</td>
-<td>155mm</td>
-<td>摩旅神车，92 油，车重偏大</td>
-</tr>
-<tr>
-<td><strong>川崎 KLX230</strong></td>
-<td>¥37,800</td>
-<td>13.1kW/19N·m</td>
-<td><strong>133kg</strong> / 880mm</td>
-<td>7.6L</td>
-<td><strong>265mm</strong></td>
-<td>进口越野经典，同级最轻</td>
-</tr>
-<tr>
-<td><strong>川崎 KLX230SM</strong></td>
-<td>¥39,900</td>
-<td>13.1kW/19N·m</td>
-<td>133kg / 840mm</td>
-<td>7.6L</td>
-<td>220mm</td>
-<td>KLX230 公路滑胎版</td>
-</tr>
-<tr>
-<td><strong>本田 CRF300L Rally</strong></td>
-<td>~¥41,500（平行进口）</td>
-<td>21.5kW/26N·m</td>
-<td>142kg / 880mm</td>
-<td>12.8L</td>
-<td>285mm</td>
-<td>达喀尔基因，未官方引进</td>
-</tr>
-</tbody></table>
-<p><strong>买点 / 坑点</strong></p>
-<ul>
-<li><strong>CRF190L</strong>：¥17,389 + 570km 续航 + 本田品控，是「通勤+偶尔林道」最稳的一台；动力只有 11.5kW。</li>
-<li><strong>DL250</strong>：17.3L + 92 油 + 500km，长途最省心；196kg 对小个子不友好，离地仅 155mm。</li>
-<li><strong>KLX230</strong>：133kg + 265mm 离地，真越野入门标杆；7.6L 油箱续航短，座高 880mm。</li>
-<li><strong>300GY Rally</strong>：21kW + 149kg，国产动力/重量比最好；11L 油箱和品牌售后是短板。</li>
-<li><strong>TRK 251</strong>：800mm 座高 + 14L 油箱，城市友好；车重 180kg，越野能力一般。</li>
-<li><strong>CB190X</strong>：14L 油箱近 600km，合资里最便宜的长续航拉力；动力只有 12kW。</li>
-<li><strong>BKX250</strong>：149kg + 250mm 离地 + 20.5kW，国产入门硬派里最能打；870mm 座高挑身高。</li>
-</ul>
-<h3 id="版本边际价值-2">💰 版本边际价值</h3>
-<table>
-<thead>
-<tr>
-<th>车型</th>
 <th>升级</th>
-<th>差价</th>
-<th>得到什么</th>
+<th>差价→得到</th>
 <th>结论</th>
 </tr>
 </thead>
 <tbody><tr>
+<td>CGX 标准→边包</td>
+<td>+1,400→边包+真空胎</td>
+<td>后装 600-800，偏贵</td>
+</tr>
+<tr>
+<td>CGX 边包→特别</td>
+<td>+200→三色涂装</td>
+<td>纯外观，鸡肋</td>
+</tr>
+<tr>
+<td>大脚怪 全地形→林道</td>
+<td>+600→越野胎+升高避震</td>
+<td>按用途</td>
+</tr>
+<tr>
+<td>350GK 标配→中配</td>
+<td>+2-3k→T-BOX+智能</td>
+<td>划算</td>
+</tr>
+<tr>
+<td>350GK 中配→顶配</td>
+<td>+4-5k→制动+排气+贴花</td>
+<td>只买中配</td>
+</tr>
+</tbody></table>
+<h2 id="入门-ADV150-300cc">🏍️ 入门 ADV（150-300cc）</h2>
+<table>
+<thead>
+<tr>
+<th>车型</th>
+<th>价</th>
+<th>决策要点</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>豪爵 NK150</td>
+<td>11,000-12,000</td>
+<td>137kg/离244</td>
+<td>最便宜林道练习</td>
+</tr>
+<tr>
+<td>豪爵 DL150</td>
+<td>14,680</td>
+<td>148kg/离160/ABS</td>
+<td>城市小拉力</td>
+</tr>
+<tr>
+<td>五羊本田 CB190X</td>
+<td>14,480</td>
+<td>14L/600km/12kW</td>
+<td>合资最便宜长续航</td>
+</tr>
+<tr>
+<td>贝纳利 BKX250</td>
+<td>15,980/16,980</td>
+<td>149kg/离250/20.5kW</td>
+<td>国产入门最硬派</td>
+</tr>
+<tr>
+<td>新大洲 CRF190L</td>
+<td>17,389</td>
+<td>140kg/570km</td>
+<td>合资最便宜，通勤+林道</td>
+</tr>
+<tr>
+<td>贝纳利 TRK251</td>
+<td>19,800-21,800</td>
+<td>180kg/座800</td>
+<td>意系颜值，越野一般</td>
+</tr>
+<tr>
+<td>无极 300GY Rally</td>
+<td>23,600</td>
+<td>149kg/21kW/离235</td>
+<td>国产动力王</td>
+</tr>
+<tr>
 <td>铃木 DL250</td>
-<td>标准 → 三箱</td>
-<td>+1,100</td>
-<td>原厂三箱</td>
-<td>🔥 血赚（市面 1,500-2,500）</td>
+<td>19,880/20,980</td>
+<td>196kg/17.3L/500km/92#</td>
+<td>摩旅神车，车重偏大</td>
 </tr>
 <tr>
 <td>川崎 KLX230</td>
-<td>标准 → SM</td>
-<td>+2,100</td>
-<td>17 寸轮 + 840mm 座高</td>
-<td>⚠️ 公路多选 SM，越野多选标准</td>
+<td>37,800</td>
+<td>133kg/离265</td>
+<td>真越野，续航短</td>
+</tr>
+<tr>
+<td>川崎 KLX230SM</td>
+<td>39,900</td>
+<td>133kg/座840</td>
+<td>公路滑胎版</td>
+</tr>
+<tr>
+<td>本田 CRF300L Rally</td>
+<td>~41,500</td>
+<td>142kg/离285</td>
+<td>达喀尔基因，平行进口</td>
+</tr>
+</tbody></table>
+<p><strong>版本</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>升级</th>
+<th>差价→得到</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DL250 标准→三箱</td>
+<td>+1,100→原厂三箱</td>
+<td>血赚（市面 1.5-2.5k）</td>
+</tr>
+<tr>
+<td>KLX230→SM</td>
+<td>+2,100→17寸/座840</td>
+<td>公路选 SM，越野选标准</td>
 </tr>
 <tr>
 <td>其余 9 款</td>
 <td>单版本</td>
-<td>—</td>
-<td>—</td>
 <td>闭眼买；DL150/TRK251 注意老款库存</td>
 </tr>
 </tbody></table>
-<p><strong>结论</strong>：预算 2 万内选 CRF190L；要长途选 DL250 三箱；真越野选 KLX230；国产动力选 300GY。</p>
-<hr>
-<h2 id="中排量-ADV400-550cc9-款">🏍️ 中排量 ADV（400-550cc，9 款）</h2>
-<blockquote>
-<p>定位：3 万上下，通勤 + 周末跑山 + 长途摩旅。核心取舍是「品牌省心」vs「配置/动力堆料」。</p>
-</blockquote>
+<h2 id="中排量-ADV400-550cc">🏍️ 中排量 ADV（400-550cc）</h2>
 <table>
 <thead>
 <tr>
 <th>车型</th>
-<th>价格</th>
-<th>动力</th>
-<th>重量 / 座高</th>
-<th>油箱 / 续航</th>
-<th>离地</th>
-<th>定位</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>本田 NX400 标准</strong></td>
-<td><strong>¥29,980</strong></td>
-<td>33kW/37N·m</td>
-<td>197kg / 802mm</td>
-<td>16.5L / ~350km</td>
-<td>160mm</td>
-<td>合资性价比新王，95 油</td>
-</tr>
-<tr>
-<td><strong>本田 NX500 标准</strong></td>
-<td>¥31,480</td>
-<td>35kW/43.4N·m</td>
-<td>198kg / 802mm</td>
-<td>16.6L / ~450km</td>
-<td>154mm</td>
-<td>公路 ADV，92 油</td>
-</tr>
-<tr>
-<td><strong>本田 NX500 E-Clutch</strong></td>
-<td>¥33,480</td>
-<td>35kW/43.4N·m</td>
-<td>198kg / 802mm</td>
-<td>16.6L / ~450km</td>
-<td>154mm</td>
-<td>电子离合，堵车解放左手</td>
-</tr>
-<tr>
-<td><strong>春风 450MT 2026</strong></td>
-<td>¥30,580（三箱 ¥32,580）</td>
-<td>32.5kW/44N·m</td>
-<td>205kg / 820mm</td>
-<td>17.5L</td>
-<td>220mm</td>
-<td>国产硬派，加配不加价</td>
-</tr>
-<tr>
-<td><strong>无极 DS525X 公路</strong></td>
-<td>¥31,766</td>
-<td><strong>41kW/50.5N·m</strong></td>
-<td>216kg / 810mm</td>
-<td>18L</td>
-<td>200mm</td>
-<td>国产动力王</td>
-</tr>
-<tr>
-<td><strong>无极 DS500X</strong></td>
-<td><strong>¥26,999</strong></td>
-<td>41kW/50.5N·m</td>
-<td>216kg / 810mm</td>
-<td>18L</td>
-<td>200mm</td>
-<td>同动力减配，2-3 万价位杀手</td>
-</tr>
-<tr>
-<td><strong>贝纳利 TRK 502 纪念</strong></td>
-<td>¥32,680</td>
-<td>35kW/45N·m</td>
-<td>255kg / 795mm</td>
-<td><strong>20L</strong></td>
-<td>—</td>
-<td>意系老牌，续航王，车重最大</td>
-</tr>
-<tr>
-<td><strong>贝纳利 TRK 552 公路</strong></td>
-<td>¥32,680</td>
-<td>45kW/55N·m</td>
-<td><strong>228kg</strong> / 835mm</td>
-<td>20L</td>
-<td>200mm</td>
-<td>552X 轻量化公路版</td>
-</tr>
-<tr>
-<td><strong>贝纳利 TRK 552X 2026</strong></td>
-<td>¥33,880</td>
-<td>45kW/55N·m</td>
-<td>246kg / <strong>795mm</strong></td>
-<td>20L</td>
-<td>200mm</td>
-<td>出厂三箱+记录仪，满配免改</td>
-</tr>
-<tr>
-<td><strong>凯越 450Rally 低座</strong></td>
-<td>¥43,800</td>
-<td>38kW/40N·m</td>
-<td><strong>145kg</strong> / 910mm</td>
-<td>15L</td>
-<td><strong>270mm</strong></td>
-<td>国产最强硬派拉力</td>
-</tr>
-</tbody></table>
-<p><strong>买点 / 坑点</strong></p>
-<ul>
-<li><strong>NX400</strong>：3 万内唯一「本田 + 倒叉 + HSTC + TFT」，动力比国产弱但品控/保值/售后最强；95 油、续航 350km。</li>
-<li><strong>NX500</strong>：多 1,500 元换 471cc + 92 油 + 450km，长途更值；154mm 离地是公路取向，别当真 ADV。</li>
-<li><strong>450MT</strong>：32.5kW + 220mm 离地 + 17.5L，国产均衡标杆；三箱版只贵 2,000，长途直接上。</li>
-<li><strong>DS525X / DS500X</strong>：41kW 动力最强；DS500X 同动力便宜 4,700+，减配但不影响骑行，性价比最高。</li>
-<li><strong>TRK 552X 2026</strong>：45kW + 20L + 出厂三箱，¥33,880 比 2025 还便宜 3,800，长途摩旅最省事。</li>
-<li><strong>450Rally</strong>：145kg + 270mm 离地，真越野；15L 油箱、910mm 座高、无电控，通勤舒适性垫底。</li>
-</ul>
-<h3 id="版本边际价值-3">💰 版本边际价值</h3>
-<table>
-<thead>
-<tr>
-<th>车型</th>
-<th>升级</th>
-<th>差价</th>
-<th>得到什么</th>
+<th>价</th>
+<th>决策要点</th>
 <th>结论</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>NX400</td>
-<td>标准 → 摩旅</td>
-<td>+6,000</td>
-<td>三箱+射灯+护罩</td>
-<td>🐔 后装 2,000-3,000，偏贵</td>
+<td>本田 NX400</td>
+<td>29,980</td>
+<td>33kW/197kg/离160/95#</td>
+<td>合资性价比王，动力弱</td>
 </tr>
 <tr>
-<td>NX500</td>
-<td>标准 → E-Clutch</td>
-<td>+2,000</td>
-<td>电子离合</td>
-<td>🔥 划算，后装不了</td>
+<td>本田 NX500</td>
+<td>31,480/33,480</td>
+<td>35kW/198kg/92#/450km</td>
+<td>长途省心；E-Clutch +2k 值</td>
 </tr>
 <tr>
-<td>450MT</td>
-<td>标准 → 三箱</td>
-<td>+2,000</td>
-<td>原厂三箱</td>
-<td>🔥 划算</td>
+<td>春风 450MT</td>
+<td>30,580/32,580</td>
+<td>32.5kW/205kg/离220</td>
+<td>国产均衡；三箱 +2k 值</td>
 </tr>
 <tr>
-<td>DS525X</td>
-<td>公路 → 旷野</td>
-<td>+600</td>
-<td>835mm 座高 + 220mm 离地</td>
-<td>🔥 血赚</td>
+<td>无极 DS525X</td>
+<td>31,766</td>
+<td>41kW/216kg/离200</td>
+<td>动力王；旷野 +600 值</td>
 </tr>
 <tr>
-<td>DS525X</td>
-<td>旷野 → 三箱</td>
-<td>+3,400</td>
-<td>原厂三箱</td>
-<td>🐔 后装约 2,000，偏贵</td>
+<td>无极 DS500X</td>
+<td>26,999</td>
+<td>41kW/216kg/减配</td>
+<td>同动力最便宜，性价比最高</td>
 </tr>
 <tr>
-<td>DS500X</td>
-<td>标准 → 三箱</td>
-<td>+2,500</td>
-<td>出厂三箱</td>
-<td>⚠️ 与市面持平，图省事可上</td>
+<td>贝纳利 TRK502</td>
+<td>32,680</td>
+<td>35kW/255kg/20L</td>
+<td>续航王，车重最大</td>
 </tr>
 <tr>
-<td>TRK 502</td>
-<td>纪念 → 高配</td>
-<td>+8,120</td>
-<td>官方未详列</td>
-<td>🐔 溢价高</td>
+<td>贝纳利 TRK552</td>
+<td>32,680</td>
+<td>45kW/228kg/20L</td>
+<td>552X 轻量公路版</td>
 </tr>
 <tr>
-<td>TRK 552X</td>
-<td>2024 公路 → 越野</td>
-<td>+1,900</td>
-<td>三箱+辐条轮+全地形胎</td>
-<td>🔥 血赚</td>
+<td>贝纳利 TRK552X 2026</td>
+<td>33,880</td>
+<td>45kW/246kg/座795/三箱</td>
+<td>满配免改，反向降价 3,800</td>
 </tr>
 <tr>
-<td>TRK 552X</td>
-<td>2025 越野 → 2026 探险</td>
-<td><strong>-3,800</strong></td>
-<td>座高降至 795mm + 多连杆 + LED</td>
-<td>🔥🔥 反向血赚</td>
-</tr>
-<tr>
-<td>450Rally</td>
-<td>低座 → 高座</td>
-<td>+1,000</td>
-<td>960mm + 310mm 离地</td>
-<td>⚠️ 180cm+ 选高座</td>
-</tr>
-<tr>
-<td>450Rally</td>
-<td>高座 → 竞技</td>
-<td>+3,200</td>
-<td>40kW + 单座</td>
-<td>🐔 非比赛没必要</td>
+<td>凯越 450Rally</td>
+<td>43,800</td>
+<td>145kg/离270/15L</td>
+<td>真越野，通勤垫底</td>
 </tr>
 </tbody></table>
-<p><strong>结论</strong>：要省心买 NX400/NX500；要动力买 DS500X；要长途满配买 TRK 552X 2026；要真越野买 450Rally。</p>
-<hr>
-<h2 id="街车4-款进口降价后值得看">🏍️ 街车（4 款，进口降价后值得看）</h2>
+<p><strong>版本</strong>：</p>
 <table>
 <thead>
 <tr>
-<th>车型</th>
-<th>价格</th>
-<th>动力</th>
-<th>重量 / 座高</th>
-<th>关键配置</th>
-<th>一句话</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>本田 CB190TR 2025</strong></td>
-<td>¥12,980</td>
-<td>12.3kW/16.2N·m</td>
-<td>142kg / 791mm</td>
-<td>双通道 ABS、滑动离合、12L</td>
-<td>万元级合资入门首选</td>
-</tr>
-<tr>
-<td><strong>雅马哈 MT-03</strong></td>
-<td>¥21,800-25,800</td>
-<td>30.4kW/29.2N·m</td>
-<td>167kg / 780mm</td>
-<td>双通道 ABS、KYB 倒叉、滑动离合</td>
-<td>进口质感，清库存价，配置素</td>
-</tr>
-<tr>
-<td><strong>川崎 Ninja500</strong></td>
-<td>¥29,800（限时）</td>
-<td>38.3kW/42.6N·m</td>
-<td>171kg / 785mm</td>
-<td>双通道 ABS、滑动离合</td>
-<td>进口双缸街跑，动力最强</td>
-</tr>
-<tr>
-<td><strong>本田 CB500F 2026</strong></td>
-<td>¥29,480 / E-Clutch ¥32,480</td>
-<td>36kW/43N·m</td>
-<td>188kg / 790mm</td>
-<td>双通道 ABS、TFT、E-Clutch 可选</td>
-<td>国产化后 3 万内 500 双缸，均衡</td>
-</tr>
-</tbody></table>
-<p><strong>结论</strong>：1 万出头选 CB190TR；2 万出头捡漏 MT-03；要动力选 Ninja500；要均衡+电子离合选 CB500F。</p>
-<hr>
-<h2 id="150cc-踏板通勤-运动-复古">🛵 150cc 踏板（通勤 / 运动 / 复古）</h2>
-<blockquote>
-<p>这是选择最多、也最容易买错的区间。先定三件事：要不要平踏、要不要座桶放全盔、要不要合资。</p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>车型</th>
-<th>价格</th>
-<th>动力</th>
-<th>重量 / 座高</th>
-<th>座桶 / 油箱</th>
-<th>关键配置</th>
-<th>一句话</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>五羊本田 NWT125</strong></td>
-<td>¥8,680-10,280</td>
-<td>7kW/10N·m</td>
-<td>108kg / —</td>
-<td><strong>27.5L</strong> / 7L</td>
-<td>ABS 版带单前 ABS+TCS</td>
-<td>万元内唯一能放全盔的 125</td>
-</tr>
-<tr>
-<td><strong>豪爵 AFR125</strong></td>
-<td>~¥9,000</td>
-<td>6.6kW</td>
-<td>112kg / 740mm</td>
-<td>—</td>
-<td>无 ABS</td>
-<td>125 销量王，胜在便宜耐用</td>
-</tr>
-<tr>
-<td><strong>铃木 UY125 2026</strong></td>
-<td>~¥9,000+</td>
-<td>6.9kW</td>
-<td>112kg / 745mm</td>
-<td>—</td>
-<td><strong>无 ABS</strong></td>
-<td>标杆发动机，但安全配置缺失</td>
-</tr>
-<tr>
-<td><strong>新大洲 NS125LA</strong></td>
-<td>¥9,980-12,480</td>
-<td>7kW</td>
-<td>108kg / 760mm</td>
-<td>—</td>
-<td>ABS、无钥匙</td>
-<td>125 复古颜值，女性用户多</td>
-</tr>
-<tr>
-<td><strong>升仕 150X</strong></td>
-<td>¥11,800</td>
-<td>13.2kW</td>
-<td><strong>108kg</strong> / —</td>
-<td>— / 11L</td>
-<td>全铝车架</td>
-<td>动力/重量/续航三冠，品牌售后弱</td>
-</tr>
-<tr>
-<td><strong>升仕 150V</strong></td>
-<td>¥11,800</td>
-<td>—</td>
-<td>108kg / —</td>
-<td>双全盔 / 11L</td>
-<td>双 ABS+TCS+5 寸 TFT+胎压</td>
-<td>配置堆满，单版本闭眼买</td>
-</tr>
-<tr>
-<td><strong>QJMOTOR 鸿 150GT</strong></td>
-<td>¥11,999</td>
-<td>—</td>
-<td>— / —</td>
-<td>—</td>
-<td>7 寸 TFT+电动风挡</td>
-<td>近 2 米车身，平踏大空间</td>
-</tr>
-<tr>
-<td><strong>新大洲 NS150ES</strong></td>
-<td>¥13,380-16,280</td>
-<td>11.4kW/14.4N·m</td>
-<td>141kg / 755mm</td>
-<td>— / 8L</td>
-<td>双 ABS+TCS+7 寸 TFT+T-BOX</td>
-<td>最便宜的合资 150，配置 90% 同 GX</td>
-</tr>
-<tr>
-<td><strong>豪爵 UHR150 2026</strong></td>
-<td>¥13,780 / ¥14,680</td>
-<td>10.6kW/14.2N·m</td>
-<td>144kg / 760mm</td>
-<td>~32L / 8L</td>
-<td>TCS+博世 ABS+透镜+NFC</td>
-<td>只涨 400，配置补齐，性价比解除观望</td>
-</tr>
-<tr>
-<td><strong>五羊本田 NWT150</strong></td>
-<td>¥14,980-17,980</td>
-<td>11.4kW/14.4N·m</td>
-<td>140kg / 764mm</td>
-<td><strong>28L</strong> / 8.3L</td>
-<td>双 ABS+TCS；Pro 带毫米波雷达</td>
-<td>少数能放全盔的 150 平踏，安全天花板</td>
-</tr>
-<tr>
-<td><strong>新大洲 NS150GX 2026</strong></td>
-<td>¥15,280-16,880</td>
-<td>11.4kW/14.4N·m</td>
-<td><strong>135kg</strong> / 766mm</td>
-<td><strong>30L</strong> / 8L</td>
-<td>TFT+T-BOX+Smart Key+双快充</td>
-<td>最轻、最智能，公路取向</td>
-</tr>
-<tr>
-<td><strong>新大洲 NS150LA</strong></td>
-<td>¥14,980-16,580</td>
-<td>11.4kW</td>
-<td>— / 8.2L</td>
-<td>—</td>
-<td>复古平踏；Pro 带 50L 尾箱</td>
-<td>合资复古颜值王</td>
-</tr>
-<tr>
-<td><strong>光阳 Racing H 150 平踏</strong></td>
-<td>¥14,980</td>
-<td>149cc</td>
-<td>—</td>
-<td>—</td>
-<td>TFT+气囊避震</td>
-<td>光阳品质+纯平踏</td>
-</tr>
-<tr>
-<td><strong>三阳 Husky ADV 150</strong></td>
-<td>¥15,980</td>
-<td>10.8kW/14.5N·m</td>
-<td>150kg / 800mm</td>
-<td>— / <strong>15.2L</strong></td>
-<td>—</td>
-<td>15.2L 大油箱，续航卷王</td>
-</tr>
-</tbody></table>
-<p><strong>怎么选（按人）</strong></p>
-<table>
-<thead>
-<tr>
-<th>你的优先级</th>
-<th>推荐</th>
-<th>价格</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>极致省钱 + 合资</td>
-<td><strong>NS150ES STD</strong></td>
-<td>¥13,380</td>
-</tr>
-<tr>
-<td>智能豪华 + 加钱值</td>
-<td><strong>NS150GX 高配</strong></td>
-<td>¥17,180</td>
-</tr>
-<tr>
-<td>主动安全天花板</td>
-<td><strong>NWT150 Pro</strong></td>
-<td>¥17,980</td>
-</tr>
-<tr>
-<td>性能/轻量/续航</td>
-<td><strong>升仕 150X / 150V</strong></td>
-<td>¥11,800</td>
-</tr>
-<tr>
-<td>复古颜值</td>
-<td><strong>NS150LA Pro</strong></td>
-<td>¥16,580</td>
-</tr>
-<tr>
-<td>125 放全盔</td>
-<td><strong>NWT125 ABS</strong></td>
-<td>¥9,880</td>
-</tr>
-<tr>
-<td>通勤+长续航</td>
-<td><strong>Husky ADV 150</strong></td>
-<td>¥15,980</td>
-</tr>
-</tbody></table>
-<p><strong>避坑</strong></p>
-<ul>
-<li><strong>UY125</strong>：没有 ABS，2026 年了不建议为发动机情怀买单。</li>
-<li><strong>NWT125 CBS 版</strong>：比碟刹贵 300 仍无 ABS，是最尴尬的中间档。</li>
-<li><strong>NMAX155</strong>：¥27,800 进口溢价，配置被国产 1.5 万级完爆。</li>
-<li><strong>NWT150 高配版</strong>：+1,800 只多胎压和 DJI 相机互联，直接跳过选 Pro。</li>
-</ul>
-<h3 id="版本边际价值本田-6-款-+-豪爵光阳">💰 版本边际价值（本田 6 款 + 豪爵/光阳）</h3>
-<table>
-<thead>
-<tr>
-<th>车型</th>
 <th>升级</th>
-<th>差价</th>
-<th>得到什么</th>
+<th>差价→得到</th>
 <th>结论</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>NWT125</td>
-<td>碟刹 → ABS</td>
-<td>+1,200</td>
-<td>单前 ABS+TCS</td>
-<td>✅ 最值，首选 ABS 版</td>
+<td>NX400 标准→摩旅</td>
+<td>+6,000→三箱+射灯+护罩</td>
+<td>后装 2-3k，偏贵</td>
 </tr>
 <tr>
-<td>NWT125</td>
-<td>ABS → ABS 箱杠</td>
-<td>+400</td>
-<td>护杠+尾箱</td>
-<td>⚠️ 要原厂件再上</td>
+<td>NX500 标准→E-Clutch</td>
+<td>+2,000→电子离合</td>
+<td>划算，后装不了</td>
 </tr>
 <tr>
-<td>NS150ES</td>
-<td>STD → STD 箱杠</td>
-<td>+500</td>
-<td>原厂尾箱+护杠</td>
-<td>🔥 实用派必加</td>
+<td>450MT 标准→三箱</td>
+<td>+2,000→原厂三箱</td>
+<td>划算</td>
 </tr>
 <tr>
-<td>NS150ES</td>
-<td>STD 箱杠 → PRO</td>
-<td>+1,900</td>
-<td>气囊减震+TFT+记录仪+胎压</td>
-<td>🔥 划算（单装 1,800-2,800）</td>
+<td>DS525X 公路→旷野</td>
+<td>+600→座835/离220</td>
+<td>血赚</td>
 </tr>
 <tr>
-<td>NS150GX</td>
-<td>标准 → 高配</td>
-<td>+1,200</td>
-<td>记录仪+胎压+50L 尾箱+风挡</td>
-<td>🔥 血赚（4 件，300/件）</td>
+<td>DS525X 旷野→三箱</td>
+<td>+3,400→原厂三箱</td>
+<td>后装 2k，偏贵</td>
 </tr>
 <tr>
-<td>NS150GX</td>
-<td>标准 → 魅力</td>
-<td>+300</td>
-<td>配色/贴花</td>
-<td>🐔 纯外观</td>
+<td>DS500X 标准→三箱</td>
+<td>+2,500→出厂三箱</td>
+<td>持平，图省事可上</td>
 </tr>
 <tr>
-<td>NWT150</td>
-<td>标配 → 高配</td>
-<td>+1,800</td>
-<td>胎压+DJI 互联</td>
-<td>🐔 跳过</td>
+<td>TRK502 纪念→高配</td>
+<td>+8,120→官方未详列</td>
+<td>溢价高</td>
 </tr>
 <tr>
-<td>NWT150</td>
-<td>标配 → Pro</td>
-<td>+3,000</td>
-<td>毫米波雷达+记录仪+尾箱等 8 件</td>
-<td>🔥 一步到位</td>
+<td>TRK552X 2024 公路→越野</td>
+<td>+1,900→三箱+辐条+全地形</td>
+<td>血赚</td>
 </tr>
 <tr>
-<td>NWT150</td>
-<td>标配 → 尾箱版</td>
-<td>+380</td>
-<td>40L 智能尾箱</td>
-<td>🔥 ROI 最高（约 260%）</td>
+<td>TRK552X 2025→2026</td>
+<td>-3,800→座795/多连杆/LED</td>
+<td>反向血赚</td>
 </tr>
 <tr>
-<td>NS150 XC</td>
-<td>STD → PRO</td>
-<td>+1,300</td>
-<td>尾箱+护杠+后记录仪</td>
-<td>⚠️ STD 已满配</td>
+<td>450Rally 低→高座</td>
+<td>+1,000→座960/离310</td>
+<td>180cm+ 选高座</td>
 </tr>
 <tr>
-<td>NS150LA</td>
-<td>标准 → Pro</td>
-<td>+1,600</td>
-<td>50L 尾箱+风挡+记录仪+胎压</td>
-<td>🔥 划算</td>
-</tr>
-<tr>
-<td>UHR150</td>
-<td>扶手 → 气囊尾箱</td>
-<td>+900</td>
-<td>气囊减震+40L 尾箱</td>
-<td>🔥 划算</td>
+<td>450Rally 高座→竞技</td>
+<td>+3,200→40kW/单座</td>
+<td>非比赛没必要</td>
 </tr>
 </tbody></table>
-<p><strong>结论</strong>：NS150ES 买 STD 或 PRO；NS150GX 买高配；NWT150 买标配+尾箱或直接 Pro；NWT125 只买 ABS 版。</p>
-<h3 id="150cc-决赛圈TOP-5">🏁 150cc 决赛圈（TOP 5）</h3>
-<ol>
-<li><strong>升仕 150X ¥11,800</strong>：17.9Ps + 108kg + 500km，性能卷王，牺牲品牌和售后。</li>
-<li><strong>NS150ES Pro ¥15,780</strong>：合资 + 气囊减震 + 记录仪 + 胎压，综合最均衡。</li>
-<li><strong>NWT150 高配/Pro ¥16,780/17,980</strong>：28L 放全盔，Pro 有毫米波雷达。</li>
-<li><strong>宗申猎鹰 150ADV ¥10,999</strong>：最便宜的 ADV 踏板，水冷+ABS+TCS+风挡。</li>
-<li><strong>NS150LA Pro ¥16,580</strong>：复古颜值 + 50L 尾箱，实用与好看兼顾。</li>
-</ol>
-<hr>
-<h2 id="ADV-踏板跨界12-款">🛵 ADV 踏板（跨界，12 款）</h2>
-<blockquote>
-<p>注意：150cc 的「ADV 踏板」多数只是造型和略高离地，真越野只有 KPV 150 这类。</p>
-</blockquote>
+<h2 id="街车">🏍️ 街车</h2>
 <table>
 <thead>
 <tr>
 <th>车型</th>
-<th>价格</th>
-<th>排量/动力</th>
-<th>离地</th>
-<th>一句话</th>
+<th>价</th>
+<th>决策要点</th>
+<th>结论</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>大阳 V锐 ADV150</strong></td>
-<td>¥10,980</td>
-<td>150cc / 12.2kW</td>
-<td>150mm</td>
-<td>最便宜的真 ADV 造型</td>
+<td>本田 CB190TR</td>
+<td>12,980</td>
+<td>142kg/座791/双ABS/滑动离合</td>
+<td>万元级合资首选</td>
 </tr>
 <tr>
-<td><strong>宗申猎鹰 150ADV</strong></td>
-<td>¥10,999</td>
-<td>149cc / 12.2kW</td>
-<td>—</td>
-<td>ADV 性价比王，配置齐</td>
+<td>雅马哈 MT-03</td>
+<td>21,800-25,800</td>
+<td>30.4kW/167kg/KYB倒叉</td>
+<td>进口质感，配置素</td>
 </tr>
 <tr>
-<td><strong>力帆 KPV 150</strong></td>
-<td>¥12,980-15,000</td>
-<td>150cc</td>
-<td><strong>180mm</strong></td>
-<td>国产越野王，真能走烂路</td>
+<td>川崎 Ninja500</td>
+<td>29,800</td>
+<td>38.3kW/171kg</td>
+<td>进口双缸，动力最强</td>
 </tr>
 <tr>
-<td><strong>光阳 Dink G150</strong></td>
-<td>¥13,980</td>
-<td>150cc</td>
-<td>—</td>
-<td>合资+500km 续航，单版本满配</td>
+<td>本田 CB500F</td>
+<td>29,480/32,480</td>
+<td>36kW/188kg/TFT/E-Clutch</td>
+<td>3 万内 500 双缸，均衡</td>
+</tr>
+</tbody></table>
+<p><strong>结论</strong>：1 万选 CB190TR，2 万捡漏 MT-03，要动力 Ninja500，要均衡 CB500F。</p>
+<h2 id="150cc-踏板">🛵 150cc 踏板</h2>
+<table>
+<thead>
+<tr>
+<th>车型</th>
+<th>价</th>
+<th>决策要点</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>五羊本田 NWT125</td>
+<td>8,680-10,280</td>
+<td>108kg/27.5L/ABS版9,880</td>
+<td>万元内唯一全盔座桶</td>
 </tr>
 <tr>
-<td><strong>三阳 Husky ADV 150</strong></td>
-<td>¥15,980</td>
-<td>150cc / 10.8kW</td>
-<td>—</td>
-<td>15.2L 油箱，续航最长</td>
+<td>豪爵 AFR125</td>
+<td>~9,000</td>
+<td>112kg/座740/无ABS</td>
+<td>便宜耐用</td>
 </tr>
 <tr>
-<td><strong>新大洲本田 NS150 XC</strong></td>
-<td>¥19,980</td>
-<td>150cc / 11.4kW</td>
-<td>165mm</td>
-<td>合资+弯道 ABS+28L 座桶</td>
+<td>铃木 UY125</td>
+<td>~9,000</td>
+<td>6.9kW/无ABS</td>
+<td>发动机好，但别买</td>
 </tr>
 <tr>
-<td><strong>Aprilia SR GT 200</strong></td>
-<td>¥20,300-20,800</td>
-<td>200cc</td>
-<td>—</td>
-<td>意系进口，油箱小续航 300km</td>
+<td>新大洲 NS125LA</td>
+<td>9,980-12,480</td>
+<td>108kg/复古/ABS</td>
+<td>125 颜值</td>
 </tr>
 <tr>
-<td><strong>三阳 行者 300</strong></td>
-<td>¥22,980-23,980</td>
+<td>升仕 150X</td>
+<td>11,800</td>
+<td>13.2kW/108kg/500km</td>
+<td>性能卷王，售后弱</td>
+</tr>
+<tr>
+<td>升仕 150V</td>
+<td>11,800</td>
+<td>双ABS/TCS/双全盔/11L</td>
+<td>配置满，单版本</td>
+</tr>
+<tr>
+<td>QJMOTOR 鸿150GT</td>
+<td>11,999</td>
+<td>7寸TFT/大平踏</td>
+<td>大空间</td>
+</tr>
+<tr>
+<td>新大洲 NS150ES</td>
+<td>13,380-16,280</td>
+<td>11.4kW/141kg/双ABS/TCS</td>
+<td>最便宜合资 150</td>
+</tr>
+<tr>
+<td>豪爵 UHR150</td>
+<td>13,780/14,680</td>
+<td>10.6kW/TCS/32L</td>
+<td>配置补齐</td>
+</tr>
+<tr>
+<td>五羊本田 NWT150</td>
+<td>14,980-17,980</td>
+<td>28L/8.3L/Pro毫米波</td>
+<td>安全天花板</td>
+</tr>
+<tr>
+<td>新大洲 NS150GX</td>
+<td>15,280-16,880</td>
+<td>135kg/30L/TFT</td>
+<td>最轻最智能</td>
+</tr>
+<tr>
+<td>新大洲 NS150LA</td>
+<td>14,980-16,580</td>
+<td>复古/Pro 50L尾箱</td>
+<td>颜值+实用</td>
+</tr>
+<tr>
+<td>三阳 Husky ADV150</td>
+<td>15,980</td>
+<td>15.2L/500km/座800</td>
+<td>续航卷王</td>
+</tr>
+<tr>
+<td>光阳 Racing H150</td>
+<td>14,980</td>
+<td>149cc/TFT/气囊避震/平踏</td>
+<td>光阳品质+平踏</td>
+</tr>
+</tbody></table>
+<p><strong>怎么选</strong>：省钱合资 NS150ES STD；智能 NS150GX 高配；安全 NWT150 Pro；性能 升仕150X；复古 NS150LA Pro；125 全盔 NWT125 ABS。</p>
+<p><strong>版本</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>升级</th>
+<th>差价→得到</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NWT125 碟刹→ABS</td>
+<td>+1,200→单前ABS+TCS</td>
+<td>最值，只买 ABS</td>
+</tr>
+<tr>
+<td>NWT125 ABS→箱杠</td>
+<td>+400→护杠+尾箱</td>
+<td>要原厂再上</td>
+</tr>
+<tr>
+<td>NS150ES STD→箱杠</td>
+<td>+500→尾箱+护杠</td>
+<td>实用必加</td>
+</tr>
+<tr>
+<td>NS150ES 箱杠→PRO</td>
+<td>+1,900→气囊+记录仪+胎压+TFT</td>
+<td>划算</td>
+</tr>
+<tr>
+<td>NS150GX 标准→高配</td>
+<td>+1,200→记录仪+胎压+50L尾箱+风挡</td>
+<td>血赚</td>
+</tr>
+<tr>
+<td>NS150GX 标准→魅力</td>
+<td>+300→配色/贴花</td>
+<td>鸡肋</td>
+</tr>
+<tr>
+<td>NWT150 标配→高配</td>
+<td>+1,800→胎压+DJI</td>
+<td>跳过</td>
+</tr>
+<tr>
+<td>NWT150 标配→Pro</td>
+<td>+3,000→毫米波+记录仪+尾箱等8件</td>
+<td>一步到位</td>
+</tr>
+<tr>
+<td>NWT150 标配→尾箱</td>
+<td>+380→40L智能尾箱</td>
+<td>ROI 最高</td>
+</tr>
+<tr>
+<td>NS150XC STD→PRO</td>
+<td>+1,300→尾箱+护杠+后记录仪</td>
+<td>STD 已满配</td>
+</tr>
+<tr>
+<td>NS150LA 标准→Pro</td>
+<td>+1,600→50L尾箱+风挡+记录仪+胎压</td>
+<td>划算</td>
+</tr>
+<tr>
+<td>UHR150 扶手→气囊尾箱</td>
+<td>+900→气囊减震+40L尾箱</td>
+<td>划算</td>
+</tr>
+</tbody></table>
+<p><strong>决赛圈</strong>：升仕150X（性能）、NS150ES Pro（均衡）、NWT150 Pro（安全）、猎鹰150ADV（便宜 ADV）、NS150LA Pro（复古）。</p>
+<p><strong>避坑</strong>：UY125 无 ABS；NWT125 CBS 中间档；NMAX155 进口溢价；NWT150 高配鸡肋。</p>
+<h2 id="ADV-踏板">🛵 ADV 踏板</h2>
+<table>
+<thead>
+<tr>
+<th>车型</th>
+<th>价</th>
+<th>决策要点</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>大阳 V锐 ADV150</td>
+<td>10,980</td>
+<td>12.2kW/离150</td>
+<td>最便宜 ADV 造型</td>
+</tr>
+<tr>
+<td>宗申 猎鹰150ADV</td>
+<td>10,999</td>
+<td>12.2kW/水冷/ABS/TCS</td>
+<td>性价比王</td>
+</tr>
+<tr>
+<td>力帆 KPV150</td>
+<td>12,980-15,000</td>
+<td>离180/真越野</td>
+<td>国产越野王</td>
+</tr>
+<tr>
+<td>光阳 Dink G150</td>
+<td>13,980</td>
+<td>500km/双ABS/TCS/Keyless</td>
+<td>单版本满配，首选</td>
+</tr>
+<tr>
+<td>三阳 Husky ADV150</td>
+<td>15,980</td>
+<td>15.2L/500km</td>
+<td>续航最长</td>
+</tr>
+<tr>
+<td>新大洲 NS150XC</td>
+<td>19,980</td>
+<td>弯道ABS/IMU/28L</td>
+<td>合资智能</td>
+</tr>
+<tr>
+<td>Aprilia SR GT200</td>
+<td>20,300-20,800</td>
+<td>进口/续航300km</td>
+<td>意系，油箱小</td>
+</tr>
+<tr>
+<td>三阳 行者300</td>
+<td>22,980-23,980</td>
 <td>300cc</td>
-<td>—</td>
-<td>300cc 城市休旅</td>
+<td>城市休旅</td>
 </tr>
 <tr>
-<td><strong>升仕 368G</strong></td>
-<td>¥33,800</td>
-<td>350cc</td>
-<td>—</td>
-<td>国产 350 智能 ADV</td>
+<td>升仕 368G</td>
+<td>33,800</td>
+<td>350cc/智能</td>
+<td>国产 350</td>
 </tr>
 <tr>
-<td><strong>光阳 赛艇 S350</strong></td>
-<td>¥36,800-38,800</td>
-<td>350cc</td>
-<td>—</td>
-<td>台湾真 ADV，鸟嘴+TCS</td>
+<td>光阳 赛艇S350</td>
+<td>36,800-38,800</td>
+<td>350cc/TCS</td>
+<td>台湾真 ADV</td>
 </tr>
 <tr>
-<td><strong>本田 ADV350</strong></td>
-<td>¥42,380</td>
-<td>330cc / 21.5kW</td>
-<td>—</td>
-<td>合资 350，品质稳</td>
+<td>本田 ADV350</td>
+<td>42,380</td>
+<td>330cc/21.5kW</td>
+<td>合资品质</td>
 </tr>
 <tr>
-<td><strong>标致 XP400</strong></td>
-<td>¥54,800</td>
+<td>标致 XP400</td>
+<td>54,800</td>
 <td>400cc</td>
-<td>—</td>
-<td>旗舰跨界，价格高</td>
+<td>旗舰跨界</td>
 </tr>
 </tbody></table>
-<p><strong>结论</strong></p>
-<ul>
-<li>预算 1 万：大阳 V锐 / 猎鹰 150ADV。</li>
-<li>真要越野：KPV 150（180mm 离地）。</li>
-<li>通勤+续航+合资：Dink G150（单版本满配，不用选）。</li>
-<li>智能+合资：NS150 XC STD（弯道 ABS 同级独有）。</li>
-<li>3 万以上：368G / 赛艇 S350 / ADV350 按预算上。</li>
-</ul>
-<h3 id="版本边际价值-4">💰 版本边际价值</h3>
+<p><strong>结论</strong>：1 万选大阳/猎鹰；真越野 KPV150；通勤+续航 Dink G150；智能+合资 NS150XC；3 万+ 按预算上 368G/赛艇/ADV350。</p>
+<p><strong>版本</strong>：KPV 入门→中配 +500-1,000→TCS，血赚；中配→高配 +1,000→胎压+7寸TFT，按需。NS150XC STD→PRO +1,300→尾箱+护杠+记录仪，STD 已满配。</p>
+<h2 id="休旅踏板250-400cc">🛵 休旅踏板（250-400cc）</h2>
 <table>
 <thead>
 <tr>
 <th>车型</th>
-<th>升级</th>
-<th>差价</th>
-<th>得到什么</th>
+<th>价</th>
+<th>决策要点</th>
 <th>结论</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>力帆 KPV 150</td>
-<td>入门 → 中配</td>
-<td>+500-1,000</td>
-<td>TCS</td>
-<td>🔥 血赚（后装不了）</td>
+<td>QJMOTOR 鸿350</td>
+<td>26,999-29,999</td>
+<td>25.2kW/14L</td>
+<td>最便宜+油箱最大</td>
 </tr>
 <tr>
-<td>力帆 KPV 150</td>
-<td>中配 → 高配</td>
-<td>+1,000</td>
-<td>胎压+7 寸 TFT</td>
-<td>⚠️ 按需</td>
+<td>光阳 赛艇S350</td>
+<td>26,000-36,800</td>
+<td>22kW/13L</td>
+<td>降价王</td>
 </tr>
 <tr>
-<td>NS150 XC</td>
-<td>STD → PRO</td>
-<td>+1,300</td>
-<td>尾箱+护杠+后记录仪</td>
-<td>⚠️ STD 已满配</td>
-</tr>
-</tbody></table>
-<p>其余 8 款单版本，闭眼买。</p>
-<hr>
-<h2 id="休旅踏板250-400cc9-款">🛵 休旅踏板（250-400cc，9 款）</h2>
-<blockquote>
-<p>定位：长途舒适、双人载物、高速稳定。预算 3 万是分水岭。</p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>车型</th>
-<th>价格</th>
-<th>动力</th>
-<th>重量 / 座高</th>
-<th>油箱</th>
-<th>一句话</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>QJMOTOR 鸿350</strong></td>
-<td>¥26,999-29,999</td>
-<td>25.2kW/35.2N·m</td>
-<td>198kg / 795mm</td>
-<td><strong>14L</strong></td>
-<td>最便宜+油箱最大，国产运动休旅</td>
+<td>豪爵 TVL350</td>
+<td>28,980</td>
+<td>22kW/IMU弯道ABS</td>
+<td>安全配置独家</td>
 </tr>
 <tr>
-<td><strong>光阳 赛艇 S350</strong></td>
-<td>¥26,000-36,800</td>
-<td>22kW/29N·m</td>
-<td>192kg / 785mm</td>
-<td>13L</td>
-<td>降价王，2.6 万起性价比炸裂</td>
+<td>无极 SR4 Max</td>
+<td>29,988-31,800</td>
+<td>25kW/宝马C400同源</td>
+<td>半价宝马</td>
 </tr>
 <tr>
-<td><strong>豪爵 TVL350</strong></td>
-<td>¥28,980 起</td>
-<td>22kW/32.2N·m</td>
-<td>196kg / 780mm</td>
-<td>12.3L</td>
-<td>IMU 弯道 ABS 同级唯一</td>
+<td>本田 佛沙350</td>
+<td>40,880-40,980</td>
+<td>21.5kW/186kg</td>
+<td>合资标杆，保值</td>
 </tr>
 <tr>
-<td><strong>无极 SR4 Max 350</strong></td>
-<td>¥29,988-31,800</td>
-<td>25kW/35N·m</td>
-<td>214kg / 770mm</td>
-<td>13L</td>
-<td>宝马 C400 同源，半价</td>
+<td>三阳 巡弋300</td>
+<td>~42,800</td>
+<td>20.1kW</td>
+<td>经典大踏板</td>
 </tr>
 <tr>
-<td><strong>本田 佛沙350 NSS350</strong></td>
-<td>¥40,880-40,980</td>
-<td>21.5kW/31.8N·m</td>
-<td>186kg / 780mm</td>
-<td>11.7L</td>
-<td>合资休旅标杆，保值最好</td>
+<td>雅马哈 XMAX300</td>
+<td>49,800-51,800</td>
+<td>20.6kW/183kg</td>
+<td>进口操控最好</td>
 </tr>
 <tr>
-<td><strong>三阳 巡弋300</strong></td>
-<td>~¥42,800</td>
-<td>20.1kW/27.4N·m</td>
-<td>198kg / 800mm</td>
-<td>12L</td>
-<td>台湾经典大踏板姿态</td>
-</tr>
-<tr>
-<td><strong>雅马哈 XMAX300</strong></td>
-<td>¥49,800-51,800</td>
-<td>20.6kW/29.3N·m</td>
-<td>183kg / 795mm</td>
-<td>13L</td>
-<td>进口运动休旅，操控最好</td>
-</tr>
-<tr>
-<td><strong>三阳 MaxSym 400</strong></td>
-<td>¥52,800</td>
+<td>三阳 MaxSym400</td>
+<td>52,800</td>
 <td>25kW/39.5N·m</td>
-<td>217kg / 800mm</td>
-<td>13.5L</td>
 <td>台湾旗舰双缸</td>
 </tr>
 <tr>
-<td><strong>光阳 XCITING S400</strong></td>
-<td>¥59,980</td>
-<td>26.5kW/37.7N·m</td>
-<td>211kg / 810mm</td>
-<td>12.5L</td>
-<td>进口运动大踏板，动力最强</td>
+<td>光阳 XCITING S400</td>
+<td>59,980</td>
+<td>26.5kW/211kg</td>
+<td>动力最强</td>
 </tr>
 </tbody></table>
-<p><strong>结论</strong></p>
-<ul>
-<li>3 万内：鸿350（油箱/价格）或赛艇 S350（降价后）或 TVL350（弯道 ABS）。</li>
-<li>3 万 + 宝马同源：SR4 Max PLAY ¥29,988。</li>
-<li>4 万 + 省心保值：佛沙350 标准版。</li>
-<li>5 万 + 运动进口：XMAX300；要大排旗舰：MaxSym 400 / XCITING S400。</li>
-</ul>
-<h3 id="版本边际价值-5">💰 版本边际价值</h3>
+<p><strong>结论</strong>：3 万内 鸿350/赛艇S350/TVL350；3 万+ 宝马同源 SR4 Max；4 万佛沙；5 万 XMAX/MaxSym/XCITING。</p>
+<p><strong>版本</strong>：佛沙 标准→特装 +100→涂装，随意；XMAX 纪念→TechMAX +1-2k→智能，按需；SR4 PLAY→高配 +1,800→配置，按需；鸿350 GS→GT +3,000→运动件，GS 够用。</p>
+<h2 id="本田-150-版本树">🌳 本田 150 版本树</h2>
+<blockquote>
+<p>2026 主线：150 平台铺开 + 老款降价增配。节奏：3/20 HooRide 12,980/NWG150 16,180；3/27 NSS350 40,880/ADV350 42,380；4/10 NS150ES 13,380；5/13 NS125LA 9,980；5/25 NS150GX 15,280。</p>
+</blockquote>
 <table>
 <thead>
 <tr>
 <th>车型</th>
-<th>升级</th>
-<th>差价</th>
-<th>得到什么</th>
-<th>结论</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>佛沙350</td>
-<td>标准 → 特装</td>
-<td>+100</td>
-<td>特装涂装</td>
-<td>⚠️ 按喜好，几乎白送</td>
-</tr>
-<tr>
-<td>XMAX300</td>
-<td>纪念 → TechMAX</td>
-<td>+1,000-2,000</td>
-<td>智能配置</td>
-<td>⚠️ 按需</td>
-</tr>
-<tr>
-<td>SR4 Max</td>
-<td>PLAY → 高配</td>
-<td>+1,800</td>
-<td>官方未详列</td>
-<td>⚠️ 差价不大</td>
-</tr>
-<tr>
-<td>鸿350</td>
-<td>GS → GT</td>
-<td>+3,000</td>
-<td>GT 运动配置</td>
-<td>⚠️ GS 已够用</td>
-</tr>
-</tbody></table>
-<p>其余 5 款单版本闭眼买。</p>
-<hr>
-<h2 id="本田-150-版本树6-款只记版本差">🌳 本田 150 版本树（6 款，只记版本差）</h2>
-<table>
-<thead>
-<tr>
-<th>车型</th>
-<th>版本 / 价格</th>
-<th>关键差异</th>
+<th>版本/价</th>
+<th>关键差</th>
 <th>建议</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>NS150GX</strong></td>
-<td>标准 ¥15,980 / 魅力 ¥16,280 / 高配 ¥17,180 / 高配魅力 ¥17,480</td>
-<td>高配多记录仪+胎压+50L 尾箱+风挡</td>
-<td>买高配；魅力版纯外观</td>
+<td>NS150GX</td>
+<td>15,980/17,180</td>
+<td>高配+1,200→记录仪+胎压+50L尾箱+风挡</td>
+<td>买高配</td>
 </tr>
 <tr>
-<td><strong>NS150ES</strong></td>
-<td>STD ¥13,380 / STD 箱杠 ¥13,880 / PRO ¥15,780 / PRO 箱杠 ¥16,280</td>
-<td>STD 已有双 ABS+TCS+TFT+T-BOX+Smart Key</td>
-<td>买 STD 或 PRO；箱杠按需</td>
+<td>NS150ES</td>
+<td>13,380/15,780</td>
+<td>STD 已够；PRO+2,400→气囊+记录仪+胎压</td>
+<td>买 STD 或 PRO</td>
 </tr>
 <tr>
-<td><strong>NWT150</strong></td>
-<td>标配 ¥14,980 / 高配 ¥16,780 / Pro ¥17,980</td>
-<td>Pro 多毫米波雷达+记录仪+尾箱等 8 件</td>
-<td>标配+尾箱，或直接 Pro</td>
+<td>NWT150</td>
+<td>14,980/17,980</td>
+<td>高配跳过；Pro+3,000→毫米波等8件</td>
+<td>标配+尾箱，或 Pro</td>
 </tr>
 <tr>
-<td><strong>NWT125</strong></td>
-<td>碟刹 ¥8,680 / CBS ¥8,980 / ABS ¥9,880 / ABS 箱杠 ¥10,280</td>
-<td>ABS 版多单前 ABS+TCS</td>
-<td>只买 ABS 版</td>
+<td>NWT125</td>
+<td>8,680/9,880</td>
+<td>ABS+1,200→单前ABS+TCS</td>
+<td>只买 ABS</td>
 </tr>
 <tr>
-<td><strong>NS150 XC</strong></td>
-<td>STD ¥19,980 / PRO ¥21,280</td>
-<td>STD 已满配（弯道 ABS+IMU+28L）</td>
+<td>NS150XC</td>
+<td>19,980/21,280</td>
+<td>STD 满配；PRO+1,300→尾箱+护杠+记录仪</td>
 <td>买 STD</td>
 </tr>
 <tr>
-<td><strong>NS150LA</strong></td>
-<td>标准 ¥14,980 / Pro ¥16,580</td>
-<td>Pro 多 50L 尾箱+风挡+记录仪+胎压</td>
+<td>NS150LA</td>
+<td>14,980/16,580</td>
+<td>Pro+1,600→50L尾箱+风挡+记录仪+胎压</td>
 <td>买 Pro</td>
 </tr>
 </tbody></table>
-<p><strong>一句话</strong>：本田的规律是「低配已够用、中配最鸡肋、高配/Pro 看四件套是否刚需」。</p>
-<hr>
-<h2 id="2026-上半年本田发布节奏只记有用的">📅 2026 上半年本田发布节奏（只记有用的）</h2>
-<table>
-<thead>
-<tr>
-<th>时间</th>
-<th>车型</th>
-<th>价格</th>
-<th>意义</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>3/20</td>
-<td>五羊本田 HooRide 125</td>
-<td>¥12,980 起</td>
-<td>125 水冷新平台</td>
-</tr>
-<tr>
-<td>3/20</td>
-<td>2026 款 NWG150</td>
-<td>¥16,180 起</td>
-<td>跨界 SUV 踏板</td>
-</tr>
-<tr>
-<td>3/27</td>
-<td>2026 款 NSS350</td>
-<td>¥40,880 起</td>
-<td>佛沙改款</td>
-</tr>
-<tr>
-<td>3/27</td>
-<td>2026 款 ADV350</td>
-<td>¥42,380 起</td>
-<td>合资 350 ADV</td>
-</tr>
-<tr>
-<td>4/10</td>
-<td>新大洲 NS150ES</td>
-<td>¥13,380 起</td>
-<td>最便宜合资 150</td>
-</tr>
-<tr>
-<td>5/13</td>
-<td>2026 款 NS125LA</td>
-<td>¥9,980 起</td>
-<td>125 复古降价</td>
-</tr>
-<tr>
-<td>5/25</td>
-<td>2026 款 NS150GX</td>
-<td>¥15,280 起</td>
-<td>7 寸仪表+气囊减震</td>
-</tr>
-<tr>
-<td>6/7</td>
-<td>新大洲预告新车</td>
-<td>—</td>
-<td>未发布</td>
-</tr>
-</tbody></table>
-<p><strong>读法</strong>：本田 2026 年的主线是「150 平台铺开 + 老款降价增配」，不着急就等半年，价格通常还会松。</p>
-<hr>
-<h2 id="北京电摩-电自按硬指标筛">🛵 北京电摩 / 电自（按硬指标筛）</h2>
-<blockquote>
-<p>需求：通勤、有 ABS、续航 ≥80km、座桶能放 3/4 盔、极速 ≥50km/h、车架好。
-先接受一个事实：<strong>新国标电自物理上做不到 50km/h</strong>。要性能就必须上蓝牌/黄牌，接受京 B 不能进四环。</p>
-</blockquote>
-<h3 id="三条路线">三条路线</h3>
-<table>
-<thead>
-<tr>
-<th>路线</th>
-<th>能买什么</th>
-<th>代价</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>只能进四环</td>
-<td>新国标电自（绿牌，免驾照）</td>
-<td>25km/h、无 ABS 或只有 EABS、座桶常被电池占满</td>
-</tr>
-<tr>
-<td>接受京 B + F 照</td>
-<td>电轻摩（蓝牌）</td>
-<td>不能进四环，极速 50km/h，座桶可到 30L</td>
-</tr>
-<tr>
-<td>接受京 B + E 照</td>
-<td>电摩（黄牌）</td>
-<td>不能进四环，可上 ABS+TCS，极速 65-100km/h</td>
-</tr>
-</tbody></table>
-<h3 id="实测续航官方数据要打折">实测续航：官方数据要打折</h3>
+<h2 id="北京电摩-电自">🛵 北京电摩 / 电自</h2>
+<p><strong>先认三条路</strong>：只能进四环→电自（25km/h，无真 ABS）；接受京 B+F 照→电轻摩（50km/h，30L 座桶）；接受京 B+E 照→电摩（65-100km/h，ABS+TCS）。</p>
+<p><strong>续航打折</strong>：F2z110 110→50km、FZ3 115→92、Fz5 100→60、U3 Pro 110→100、G18 50-70→45。</p>
 <table>
 <thead>
 <tr>
 <th>车型</th>
-<th>官方续航</th>
-<th>实测</th>
+<th>类型/价</th>
+<th>关键</th>
 <th>备注</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>九号 F2z110 Max</td>
-<td>110km</td>
-<td><strong>约 50km</strong>（10℃ 满把）</td>
-<td>减震硬，单管车架有争议</td>
-</tr>
-<tr>
 <td>九号 FZ3 110</td>
-<td>115km</td>
-<td><strong>92km</strong></td>
-<td>同级实景最强</td>
-</tr>
-<tr>
-<td>九号 Fz5 110</td>
-<td>100km</td>
-<td><strong>59.5km</strong></td>
-<td>座桶默认被电池占用，改装 +¥350 可放瓢盔</td>
-</tr>
-<tr>
-<td>小牛 U3 Pro</td>
-<td>110km</td>
-<td><strong>约 100km</strong>（双电满把）</td>
-<td>花屏/烧保险/护杠发白</td>
+<td>电自 4,699-5,299</td>
+<td>48V30锂/115·92km/无座桶/155mm</td>
+<td>实景最强；只买 TDT238Z</td>
 </tr>
 <tr>
 <td>雅迪 G18</td>
-<td>50-70km</td>
-<td><strong>约 45km</strong>（铅酸）</td>
-<td>32L 座桶可放全盔，前碟后鼓</td>
+<td>电自 2,699/3,299</td>
+<td>铅酸/锂/45-70km/32L全盔</td>
+<td>最便宜全盔座桶，前碟后鼓</td>
+</tr>
+<tr>
+<td>小牛 NXT2</td>
+<td>电自 5,299-12,799</td>
+<td>43-200km/Ultra毫米波</td>
+<td>Sport 起有双通道ABS</td>
+</tr>
+<tr>
+<td>小牛 U3</td>
+<td>电自 6,299-9,699</td>
+<td>110-200km/TCS/15A快充</td>
+<td>Citi无ABS，Sport起有</td>
+</tr>
+<tr>
+<td>九号 Mz3 30 闪骑</td>
+<td>电自 6,299</td>
+<td>35km/双通道阀式ABS</td>
+<td>续航最短</td>
+</tr>
+<tr>
+<td>九号 Mz110</td>
+<td>电自 5,799</td>
+<td>110km/48V30锂/CBS</td>
+<td>Mz 唯一锂电</td>
+</tr>
+<tr>
+<td>九号 NzMIX</td>
+<td>电自3k/电摩4,499-5,268</td>
+<td>38/100-118km</td>
+<td>电摩版要 E 照</td>
+</tr>
+<tr>
+<td>九号 M3 95C MAX</td>
+<td>电摩 6,299</td>
+<td>77-82km/30L/ABS+TCS</td>
+<td>均衡</td>
+</tr>
+<tr>
+<td>九号 M3 85C MAX</td>
+<td>电摩 4,799</td>
+<td>57km/30L/无ABS</td>
+<td>便宜大座桶</td>
+</tr>
+<tr>
+<td>九号 Fz5 110</td>
+<td>电自 6,499</td>
+<td>100·60km/220mm/改装座桶</td>
+<td>通过性最好</td>
+</tr>
+<tr>
+<td>极核 AE4 Max2</td>
+<td>电摩 6,799</td>
+<td>75km/31.5L全盔/ABS+eTCS</td>
+<td>ABS+全盔最便宜</td>
+</tr>
+<tr>
+<td>极核 AE6 Max</td>
+<td>电摩 12,999</td>
+<td>147km/ABS+TCS</td>
+<td>长途取向</td>
+</tr>
+<tr>
+<td>雅迪 星舰II 200L</td>
+<td>电摩 21,999</td>
+<td>112km/25L/ABS+TCS</td>
+<td>半固态，110km/h</td>
+</tr>
+<tr>
+<td>金箭 零界1250 Ultra</td>
+<td>电摩 13,999</td>
+<td>200km+/全盔/ABS+TCS</td>
+<td>135km/h</td>
+</tr>
+<tr>
+<td>小牛 NX 风速</td>
+<td>电摩 4,699-4,799</td>
+<td>40L/54km/无ABS</td>
+<td>座桶最大</td>
 </tr>
 </tbody></table>
-<h3 id="候选车按需求取舍">候选车（按需求取舍）</h3>
-<table>
-<thead>
-<tr>
-<th>车型</th>
-<th>类型</th>
-<th>价格</th>
-<th>续航</th>
-<th>座桶</th>
-<th>制动</th>
-<th>一句话</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>九号 FZ3 110</strong></td>
-<td>电自</td>
-<td>¥4,699（老批次清库存 ¥3,559，不推荐）</td>
-<td>115/92km</td>
-<td>无（电池占满）</td>
-<td>EABS</td>
-<td>实景续航最强，⚠️ 只买 TDT238Z 新批次</td>
-</tr>
-<tr>
-<td><strong>九号 Fz5 110</strong></td>
-<td>电自</td>
-<td>¥6,499</td>
-<td>100/59.5km</td>
-<td>改装后可放瓢盔</td>
-<td>前后碟+EABS+TCS</td>
-<td>离地 220mm，通过性最好</td>
-</tr>
-<tr>
-<td><strong>小牛 U3 Citi</strong></td>
-<td>电自</td>
-<td>¥6,299</td>
-<td>110km</td>
-<td>偏小</td>
-<td>无</td>
-<td>TFT+TCS+毫米波，配置高</td>
-</tr>
-<tr>
-<td><strong>小牛 NXT2 Sport ABS</strong></td>
-<td>电自</td>
-<td>¥6,299</td>
-<td>43-45km</td>
-<td>电池占满</td>
-<td>双通道 ABS</td>
-<td>电自里少有的 ABS，续航短</td>
-</tr>
-<tr>
-<td><strong>雅迪 G18 铅酸</strong></td>
-<td>电自</td>
-<td>¥2,699</td>
-<td>~45km</td>
-<td><strong>32L 全盔</strong></td>
-<td>前碟后鼓</td>
-<td>最便宜的全盔座桶，雨天易抱死</td>
-</tr>
-<tr>
-<td><strong>极核 AE4 Max2</strong></td>
-<td>电摩</td>
-<td>¥6,799</td>
-<td>75km</td>
-<td><strong>31.5L 全盔</strong></td>
-<td>双通道 ABS+eTCS</td>
-<td>6,799 买 ABS+全盔座桶，续航是短板</td>
-</tr>
-<tr>
-<td><strong>九号 M3 95C MAX</strong></td>
-<td>电摩</td>
-<td>¥6,299 起</td>
-<td>77-82km</td>
-<td><strong>30L</strong></td>
-<td>双通道 ABS+TCS</td>
-<td>车架 3.5mm，均衡</td>
-</tr>
-<tr>
-<td><strong>极核 AE6 Max</strong></td>
-<td>电摩</td>
-<td>¥12,999</td>
-<td>147km</td>
-<td>待实测</td>
-<td>ABS+TCS</td>
-<td>双锂电，长途取向</td>
-</tr>
-<tr>
-<td><strong>雅迪 星舰 II 200L</strong></td>
-<td>电摩</td>
-<td>¥21,999</td>
-<td>112km</td>
-<td>25L</td>
-<td>双通道 ABS+TCS</td>
-<td>半固态电池，110km/h</td>
-</tr>
-<tr>
-<td><strong>金箭 零界 1250 Ultra</strong></td>
-<td>电摩</td>
-<td>¥13,999</td>
-<td>200km+</td>
-<td>可放全盔</td>
-<td>双通道 ABS+TCS</td>
-<td>135km/h，10 分钟补 100km</td>
-</tr>
-</tbody></table>
-<p><strong>其他可看（按座桶/价格）</strong></p>
-<table>
-<thead>
-<tr>
-<th>车型</th>
-<th>类型</th>
-<th>价格</th>
-<th>座桶</th>
-<th>续航</th>
-<th>极速</th>
-<th>取舍</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>小牛 NX 风速</strong></td>
-<td>电摩</td>
-<td>¥4,699-4,799</td>
-<td><strong>40L</strong></td>
-<td>54km 工况</td>
-<td>80km/h</td>
-<td>座桶最大，但无 ABS（CBS+TCS）</td>
-</tr>
-<tr>
-<td><strong>九号 M3 85C MAX 闪骑</strong></td>
-<td>电摩</td>
-<td>¥4,799</td>
-<td><strong>30L</strong></td>
-<td>57.3km 全速</td>
-<td>70km/h</td>
-<td>便宜+大座桶，无 ABS</td>
-</tr>
-<tr>
-<td><strong>雅迪 星舰 II 100</strong></td>
-<td>电摩</td>
-<td>¥6,999</td>
-<td>25L</td>
-<td>官方未列</td>
-<td>70km/h</td>
-<td>双通道 ABS+TCS+HDC，座桶略小</td>
-</tr>
-</tbody></table>
-<p><strong>结论</strong></p>
-<ul>
-<li>只能进四环：<strong>FZ3 110</strong>（续航）或 <strong>G18</strong>（座桶）或 <strong>U3</strong>（配置）。</li>
-<li>接受京 B、要 ABS+座桶：<strong>AE4 Max2</strong> 性价比最高；要续航上 <strong>AE6 Max</strong>。</li>
-<li>五条全中（ABS+续航+座桶+速度+车架）：AE6 Max/Ultra、零界 1250 Ultra、星舰 II 200L——都超 1.2 万。</li>
-</ul>
-<h3 id="电自购买核对FZ3-110-AB-批次">⚠️ 电自购买核对（FZ3 110 AB 批次）</h3>
-<ul>
-<li>合格证车辆型号必须是 <strong>TDT238Z</strong>（老批次 TDT167Z 固件锁 6.5.2.5、不能 OTA）。</li>
-<li>车机/APP 固件 ≥ <strong>6.5.7.x</strong>。</li>
-<li>出厂日期越新越好，拒绝压库车。</li>
-<li>让销售在发票/聊天写明「TDT238Z、支持 OTA」。</li>
-</ul>
-<hr>
+<p><strong>结论</strong>：进四环 FZ3（续航）/G18（座桶）/U3（配置）；京 B 要 ABS+座桶 AE4 Max2；续航 AE6 Max；全中 零界/星舰200L。</p>
+<p><strong>FZ3 核对</strong>：合格证 TDT238Z；固件 ≥6.5.7.x；出厂日期新；发票写明型号+支持 OTA。老批次 TDT167Z 锁 6.5.2.5、不能 OTA，不推荐。</p>
 <h2 id="国产巡航-中大排">🏍️ 国产巡航 / 中大排</h2>
 <table>
 <thead>
 <tr>
 <th>车型</th>
-<th>价格</th>
-<th>动力</th>
-<th>关键配置</th>
-<th>一句话</th>
+<th>价</th>
+<th>决策要点</th>
+<th>结论</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>奔达 黑旗 600</strong></td>
-<td>¥32,800</td>
-<td>600cc V4</td>
-<td>电子悬挂、西户卡钳、TFT、记录仪</td>
-<td>配置堆满的国产 V4 巡航，比黑旗 500 还便宜</td>
+<td>奔达 黑旗600</td>
+<td>32,800</td>
+<td>600cc V4/电子悬挂/西户卡钳/TFT/记录仪</td>
+<td>配置满，比黑旗500便宜；巡航不越野</td>
 </tr>
 </tbody></table>
-<p><strong>结论</strong>：想要「帅 + 现代科技」选黑旗 600；要声浪和品牌历史看 QJMOTOR 闪 600。巡航车离地低、车重 200kg+，不是 ADV，别拿来跑烂路。</p>
-<h3 id="版本边际价值-6">💰 版本边际价值</h3>
-<p>单版本，无选择空间，闭眼买。</p>
-<hr>
+<p>单版本闭眼买；要声浪/品牌看 QJMOTOR 闪600。</p>
 <h2 id="复古攀爬500cc+">🏍️ 复古攀爬（500cc+）</h2>
 <table>
 <thead>
 <tr>
 <th>车型</th>
-<th>价格</th>
-<th>排量/动力</th>
-<th>重量/座高</th>
-<th>油箱/离地</th>
-<th>关键配置</th>
-<th>一句话</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>凯越 500F</strong></td>
-<td>¥32,800-38,900</td>
-<td>471cc / 35kW/43N·m</td>
-<td>183kg / 790mm</td>
-<td>18L / 210mm</td>
-<td>圆灯 LED+射灯、辐条全地形胎、Nissin 卡钳、全包护杠、高车把</td>
-<td>复古颜值 + 轻越野</td>
-</tr>
-</tbody></table>
-<p><strong>买点 / 坑点</strong></p>
-<ul>
-<li>高车把 + 棕皮坐垫 + 辐条胎，连续烂路手腕压力小，是它和纯复古车的区别。</li>
-<li>168cm 以下挪车吃力，边包装物后窄路掉头容易蹭小腿。</li>
-<li>透明小风挡在雨天/灰尘/贴纸反光时可能干扰视线。</li>
-<li>城市版 790mm 座高、攀爬版/旷野版更高；旷野版 210mm 离地，但 +6,100 元。</li>
-</ul>
-<h3 id="版本边际价值-7">💰 版本边际价值</h3>
-<table>
-<thead>
-<tr>
-<th>版本</th>
-<th>价格</th>
-<th>关键差异</th>
+<th>价</th>
+<th>决策要点</th>
 <th>结论</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>城市版</strong></td>
-<td><strong>¥32,800</strong></td>
-<td>790mm 座高，城市通勤</td>
-<td>✅ 首选，门槛最低</td>
-</tr>
-<tr>
-<td>攀爬版</td>
-<td>¥36,800</td>
-<td>攀爬调校</td>
-<td>⚠️ 按需</td>
-</tr>
-<tr>
-<td>旷野版</td>
-<td>¥38,900</td>
-<td>210mm 离地 + 全地形胎</td>
-<td>🐔 +6,100，非重度越野不值</td>
+<td>凯越 500F</td>
+<td>32,800-38,900</td>
+<td>471cc/35kW/183kg/座790/18L/离210</td>
+<td>复古+轻越野；城市版首选</td>
 </tr>
 </tbody></table>
-<p><strong>结论</strong>：买城市版 ¥32,800；真玩烂路再考虑旷野版。</p>
-<hr>
-<h2 id="-待购清单">🛒 待购清单（2026-11-17 更新）</h2>
-<blockquote>
-<p>分版本列示：同车型不同版本参数有差异时拆行，不合并、不写范围值。</p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>优先级</th>
-<th>车型</th>
-<th>版本</th>
-<th>价格</th>
-<th>电池</th>
-<th>续航</th>
-<th>座桶</th>
-<th>ABS</th>
-<th>充电</th>
-<th>离地</th>
-<th>备注</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>①</td>
-<td><strong>九号 FZ3 110</strong></td>
-<td>单版本</td>
-<td>¥4,699-5,299（老批次 ¥3,559 不推荐）</td>
-<td>48V30Ah 锂电</td>
-<td><strong>115km / 实景 92km</strong></td>
-<td>~20-25L（官网未标）</td>
-<td>无（仅 EABS）</td>
-<td>4A ≈8.8h</td>
-<td><strong>155mm</strong></td>
-<td>实景续航同级最强；12 寸前轮；⚠️ 核对 TDT238Z</td>
-</tr>
-<tr>
-<td>②</td>
-<td><strong>雅迪 G18</strong></td>
-<td>铅酸版</td>
-<td>¥2,699</td>
-<td>48V 铅酸</td>
-<td>50-55km（实测约 45）</td>
-<td><strong>32L（可放全盔）</strong></td>
-<td>无</td>
-<td>慢充</td>
-<td>—</td>
-<td>唯一能放全盔的电自；前碟后鼓，雨天易抱死</td>
-</tr>
-<tr>
-<td>②</td>
-<td><strong>雅迪 G18</strong></td>
-<td>锂电版</td>
-<td>¥3,299</td>
-<td>48V 锂电</td>
-<td>60-70km</td>
-<td><strong>32L（可放全盔）</strong></td>
-<td>无</td>
-<td>慢充</td>
-<td>—</td>
-<td>同上，电池更轻</td>
-</tr>
-<tr>
-<td>③</td>
-<td><strong>小牛 NXT2</strong></td>
-<td>Citi</td>
-<td>¥5,299</td>
-<td>48V12Ah</td>
-<td>57km 标称 / 实测 43-45</td>
-<td>被电池占满</td>
-<td>无</td>
-<td>6 小时</td>
-<td><strong>130mm</strong></td>
-<td>入门版</td>
-</tr>
-<tr>
-<td>③</td>
-<td><strong>小牛 NXT2</strong></td>
-<td>Sport ABS</td>
-<td>¥6,299</td>
-<td>48V12Ah</td>
-<td>实测 43-45km</td>
-<td>被电池占满</td>
-<td><strong>双通道</strong></td>
-<td>6 小时</td>
-<td><strong>130mm</strong></td>
-<td>+ 双通道 ABS</td>
-</tr>
-<tr>
-<td>③</td>
-<td><strong>小牛 NXT2</strong></td>
-<td>Ultra</td>
-<td>¥12,799/¥13,499</td>
-<td>双 48V30Ah</td>
-<td>约 200km 实测</td>
-<td>被电池占满</td>
-<td><strong>双通道</strong>+毫米波</td>
-<td>6 小时</td>
-<td><strong>130mm</strong></td>
-<td>7 寸 TFT、三摄记录仪</td>
-</tr>
-<tr>
-<td>④</td>
-<td><strong>小牛 U3</strong></td>
-<td>Citi</td>
-<td>¥6,299（指导 6,799）</td>
-<td>48V30Ah 锂电</td>
-<td>110km</td>
-<td>偏小</td>
-<td>无</td>
-<td>6 小时</td>
-<td><strong>155mm</strong></td>
-<td>4.3 寸 TFT、TCS、毫米波</td>
-</tr>
-<tr>
-<td>④</td>
-<td><strong>小牛 U3</strong></td>
-<td>Sport</td>
-<td>¥6,999（指导 7,499）</td>
-<td>48V30Ah</td>
-<td>110km</td>
-<td>偏小</td>
-<td><strong>赛福双通道</strong></td>
-<td>6 小时</td>
-<td><strong>155mm</strong></td>
-<td>+ 双电系统（选装脚踏仓）、CBS、宽胎</td>
-</tr>
-<tr>
-<td>④</td>
-<td><strong>小牛 U3</strong></td>
-<td>Pro</td>
-<td>¥9,699（指导 10,499）</td>
-<td><strong>48V60Ah 双电</strong></td>
-<td><strong>200km+</strong></td>
-<td>偏小</td>
-<td><strong>赛福双通道</strong></td>
-<td><strong>15A 快充</strong></td>
-<td><strong>155mm</strong></td>
-<td>脚踏电池仓、双电轮换；系列顶配</td>
-</tr>
-<tr>
-<td>⑤</td>
-<td><strong>九号 Mz3 30 闪骑版</strong></td>
-<td>单版本</td>
-<td>¥6,299 起</td>
-<td>48V12Ah 铅酸</td>
-<td><strong>35km</strong></td>
-<td>—</td>
-<td><strong>双通道阀式</strong></td>
-<td>3A ≈4.7h</td>
-<td>—</td>
-<td>围栏车架、90/90-12 &amp; 110/70-12</td>
-</tr>
-<tr>
-<td>⑥</td>
-<td><strong>九号 Mz 110</strong></td>
-<td>单版本</td>
-<td>¥5,799（首发）</td>
-<td>48V30Ah 锂电</td>
-<td><strong>110km</strong></td>
-<td>—</td>
-<td>无（仅 CBS）</td>
-<td>4A ≈8.8h</td>
-<td><strong>130mm</strong></td>
-<td>Mz 系列唯一锂电版、续航最强</td>
-</tr>
-<tr>
-<td>⑦</td>
-<td><strong>九号 Nz MIX</strong></td>
-<td>48V13Ah 版</td>
-<td>¥3,000 档</td>
-<td>48V13Ah 铅酸</td>
-<td>38km</td>
-<td>被电池占用</td>
-<td>无（前碟后鼓）</td>
-<td>—</td>
-<td>—</td>
-<td>电自版，免驾照；430mm 长踏板</td>
-</tr>
-<tr>
-<td>⑦</td>
-<td><strong>九号 Nz MIX</strong></td>
-<td>72V32Ah 版</td>
-<td>¥4,499-5,268</td>
-<td>72V32Ah 铅酸</td>
-<td><strong>100-118km</strong></td>
-<td>被电池占用</td>
-<td>无（前碟后鼓）</td>
-<td>—</td>
-<td>—</td>
-<td>电摩版，要 E 照；实测极速 65km/h</td>
-</tr>
-<tr>
-<td>⑧</td>
-<td><strong>九号 M3 95C MAX 闪骑</strong></td>
-<td>单版本</td>
-<td>¥6,299 起</td>
-<td>72V32Ah 铅酸</td>
-<td><strong>全速 77.1 / 工况 80 / 等速 55km</strong></td>
-<td><strong>30L</strong></td>
-<td><strong>双通道阀式 ABS + TCS</strong></td>
-<td>未配（需另购）</td>
-<td><strong>145mm</strong></td>
-<td>QSTE420 3.5mm 车架；70km/h；电摩，需 E 照</td>
-</tr>
-</tbody></table>
-<p><strong>决策提示</strong>：FZ3 买 92km 实景，G18 买 32L 座桶，NXT2/U3 买 110-115km + 6h 充电，Mz3 30 闪骑买 ABS + 车架但续航最短。</p>
-<hr>
-<h2 id="数据口径与说明">📌 数据口径与说明</h2>
-<ul>
-<li><strong>价格</strong>：厂商指导价/北京门店口径，促销和库存车会有 500-3,000 元浮动；以到店报价为准。</li>
-<li><strong>续航</strong>：官方工况与实测差距大，电摩表已尽量标注实测值。</li>
-<li><strong>未收录</strong>：已停售/未上市/无法核实的车型不再占篇幅；需要时再查。</li>
-<li><strong>来源</strong>：摩托范、品牌官网、车友实测与公开评测。</li>
-<li><strong>更新原则</strong>：新车型先补「价格/动力/重量/座高/刹车/座桶」六项，凑不齐的不进正文。</li>
-</ul>
+<p><strong>版本</strong>：城市 32,800→首选；攀爬 36,800→按需；旷野 38,900→+6,100 换 210mm 离地，非重度越野不值。</p>
+<p><strong>注意</strong>：168cm 以下挪车吃力；透明风挡雨天/反光可能干扰视线。</p>
+<h2 id="口径">📌 口径</h2>
+<p>价格为指导价/北京门店，促销浮动 500-3,000；续航官方与实测差距大，已标实测；未核实/停售车型不收录。</p>
 
 <hr>
 <p><em>更新时间：2026-12-12</em></p>
@@ -2159,71 +1139,22 @@
 <button class="toc-toggle" id="tocToggle" type="button">📑 目录</button>
 <div class="toc-box" id="tocPopup">
   <button class="toc-close-mobile" id="tocCloseMobile" type="button" aria-label="关闭目录">✕</button>
-  <h2>📑 目录（16 章）</h2>
+  <h2>📑 目录（14 章）</h2>
   <ul class="toc-tree">
 <li class="toc-h2"><a href="#一分钟决策表">🎯 一分钟决策表</a></li>
-<li class="toc-h2"><a href="#知识澄清只留影响决策的">📚 知识澄清（只留影响决策的）</a>
-  <ul>
-    <li class="toc-h3"><a href="#卤素-vs-LED">卤素 vs LED</a></li>
-    <li class="toc-h3"><a href="#北京两轮路权先看这个方向别错">北京两轮路权（先看这个，方向别错）</a></li>
-    <li class="toc-h3"><a href="#购置税">购置税</a></li>
-    <li class="toc-h3"><a href="#版本选择的第一性原则">版本选择的第一性原则</a></li>
-  </ul>
-</li>
-<li class="toc-h2"><a href="#复古跨骑-巡航6-款">🏍️ 复古跨骑 / 巡航（6 款）</a>
-  <ul>
-    <li class="toc-h3"><a href="#版本边际价值">💰 版本边际价值</a></li>
-  </ul>
-</li>
-<li class="toc-h2"><a href="#入门级-ADV150-300cc11-款">🏍️ 入门级 ADV（150-300cc，11 款）</a>
-  <ul>
-    <li class="toc-h3"><a href="#版本边际价值-2">💰 版本边际价值</a></li>
-  </ul>
-</li>
-<li class="toc-h2"><a href="#中排量-ADV400-550cc9-款">🏍️ 中排量 ADV（400-550cc，9 款）</a>
-  <ul>
-    <li class="toc-h3"><a href="#版本边际价值-3">💰 版本边际价值</a></li>
-  </ul>
-</li>
-<li class="toc-h2"><a href="#街车4-款进口降价后值得看">🏍️ 街车（4 款，进口降价后值得看）</a></li>
-<li class="toc-h2"><a href="#150cc-踏板通勤-运动-复古">🛵 150cc 踏板（通勤 / 运动 / 复古）</a>
-  <ul>
-    <li class="toc-h3"><a href="#版本边际价值本田-6-款-+-豪爵光阳">💰 版本边际价值（本田 6 款 + 豪爵/光阳）</a></li>
-    <li class="toc-h3"><a href="#150cc-决赛圈TOP-5">🏁 150cc 决赛圈（TOP 5）</a></li>
-  </ul>
-</li>
-<li class="toc-h2"><a href="#ADV-踏板跨界12-款">🛵 ADV 踏板（跨界，12 款）</a>
-  <ul>
-    <li class="toc-h3"><a href="#版本边际价值-4">💰 版本边际价值</a></li>
-  </ul>
-</li>
-<li class="toc-h2"><a href="#休旅踏板250-400cc9-款">🛵 休旅踏板（250-400cc，9 款）</a>
-  <ul>
-    <li class="toc-h3"><a href="#版本边际价值-5">💰 版本边际价值</a></li>
-  </ul>
-</li>
-<li class="toc-h2"><a href="#本田-150-版本树6-款只记版本差">🌳 本田 150 版本树（6 款，只记版本差）</a></li>
-<li class="toc-h2"><a href="#2026-上半年本田发布节奏只记有用的">📅 2026 上半年本田发布节奏（只记有用的）</a></li>
-<li class="toc-h2"><a href="#北京电摩-电自按硬指标筛">🛵 北京电摩 / 电自（按硬指标筛）</a>
-  <ul>
-    <li class="toc-h3"><a href="#三条路线">三条路线</a></li>
-    <li class="toc-h3"><a href="#实测续航官方数据要打折">实测续航：官方数据要打折</a></li>
-    <li class="toc-h3"><a href="#候选车按需求取舍">候选车（按需求取舍）</a></li>
-    <li class="toc-h3"><a href="#电自购买核对FZ3-110-AB-批次">⚠️ 电自购买核对（FZ3 110 AB 批次）</a></li>
-  </ul>
-</li>
-<li class="toc-h2"><a href="#国产巡航-中大排">🏍️ 国产巡航 / 中大排</a>
-  <ul>
-    <li class="toc-h3"><a href="#版本边际价值-6">💰 版本边际价值</a></li>
-  </ul>
-</li>
-<li class="toc-h2"><a href="#复古攀爬500cc+">🏍️ 复古攀爬（500cc+）</a>
-  <ul>
-    <li class="toc-h3"><a href="#版本边际价值-7">💰 版本边际价值</a></li>
-  </ul>
-</li>
-<li class="toc-h2"><a href="#-待购清单">🛒 待购清单（2026-11-17 更新）</a></li>
-<li class="toc-h2"><a href="#数据口径与说明">📌 数据口径与说明</a></li>
+<li class="toc-h2"><a href="#知识澄清">📚 知识澄清</a></li>
+<li class="toc-h2"><a href="#复古跨骑-巡航">🏍️ 复古跨骑 / 巡航</a></li>
+<li class="toc-h2"><a href="#入门-ADV150-300cc">🏍️ 入门 ADV（150-300cc）</a></li>
+<li class="toc-h2"><a href="#中排量-ADV400-550cc">🏍️ 中排量 ADV（400-550cc）</a></li>
+<li class="toc-h2"><a href="#街车">🏍️ 街车</a></li>
+<li class="toc-h2"><a href="#150cc-踏板">🛵 150cc 踏板</a></li>
+<li class="toc-h2"><a href="#ADV-踏板">🛵 ADV 踏板</a></li>
+<li class="toc-h2"><a href="#休旅踏板250-400cc">🛵 休旅踏板（250-400cc）</a></li>
+<li class="toc-h2"><a href="#本田-150-版本树">🌳 本田 150 版本树</a></li>
+<li class="toc-h2"><a href="#北京电摩-电自">🛵 北京电摩 / 电自</a></li>
+<li class="toc-h2"><a href="#国产巡航-中大排">🏍️ 国产巡航 / 中大排</a></li>
+<li class="toc-h2"><a href="#复古攀爬500cc+">🏍️ 复古攀爬（500cc+）</a></li>
+<li class="toc-h2"><a href="#口径">📌 口径</a></li>
 </ul>
 </div>
 
