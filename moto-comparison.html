@@ -4,171 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>🏍️ 摩托车选购指南（精简版）</title>
-<style>
-  * { box-sizing: border-box; }
-  body { font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif; margin: 0; padding: 24px 20px; background: #f5f5f7; color: #1d1d1f; line-height: 1.6; }
-  .container { max-width: 900px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 40px 48px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
-  h1 { font-size: 26px; margin-bottom: 4px; }
-  .subtitle { font-size: 14px; color: #86868b; margin: 0 0 16px; }
-  h2 { font-size: 20px; margin-top: 36px; border-bottom: 2px solid #e8e8ed; padding-bottom: 8px; color: #1d1d1f; }
-  h3 { font-size: 16px; margin-top: 24px; color: #333; }
-  h4 { font-size: 14px; margin-top: 16px; color: #555; }
-  table { border-collapse: collapse; width: 100%; max-width: 100%; margin: 12px 0; font-size: 14px; table-layout: auto; }
-  th { background: #f0f0f5; text-align: left; padding: 8px 12px; border: 1px solid #ddd; }
-  td { padding: 7px 12px; border: 1px solid #eee; vertical-align: top; }
-  th, td { overflow-wrap: anywhere; word-break: break-word; }
-  tr:nth-child(even) td { background: #fafafa; }
-  .mobile-hint { display: none; }
-  .info-box { background: #f9f9fb; border-left: 4px solid #007aff; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 12px 0; font-size: 14px; }
-  img { max-width: 100%; height: auto; }
-  hr { border: none; border-top: 1px solid #e8e8ed; margin: 24px 0; }
-  blockquote { border-left: 4px solid #ddd; padding: 8px 16px; margin: 12px 0; color: #666; font-size: 14px; }
-  ul, ol { padding-left: 24px; font-size: 14px; }
-  li { margin-bottom: 4px; }
-  details { background: #f9f9fb; border-radius: 8px; padding: 4px 0; margin: 8px 0; }
-  summary { padding: 10px 16px; cursor: pointer; font-weight: 600; font-size: 14px; }
-  summary:hover { background: #f0f0f5; border-radius: 8px; }
-  details[open] { background: #f9f9fb; padding: 12px 16px; }
-  em { color: #666; }
-  @media (max-width: 600px) {
-    .container { padding: 24px 20px; }
-    table { font-size: 12px; display: block; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
-    th, td { padding: 5px 7px; }
-    /* 横向滚动时冻结第一列,避免看串行 */
-    th:first-child, td:first-child { position: sticky; left: 0; background: #fff; z-index: 3; }
-    tr:nth-child(even) td:first-child { background: #fafafa; }
-    .mobile-hint { display: block; font-size: 12px; color: #86868b; margin: 8px 0 -4px; }
-    body { padding: 12px 8px 24px; }
-
-    /* TOC 移动端适配 */
-    .toc-toggle {
-      top: max(8px, env(safe-area-inset-top, 8px));
-      left: 8px;
-      padding: 8px 14px;
-      font-size: 13px;
-      border-radius: 18px;
-      z-index: 99999;
-    }
-    .toc-box {
-      top: 0;
-      left: 0;
-      right: 0;
-      width: 100vw;
-      max-width: 100vw;
-      height: 80vh;
-      max-height: 80vh;
-      border-radius: 0 0 16px 16px;
-      border: none;
-      border-top: 3px solid #007aff;
-      padding: 56px 16px 20px;
-      transform: translateY(-100%);
-      z-index: 99999;
-    }
-    .toc-box.open {
-      transform: translateY(0);
-    }
-    .toc-box h2 { font-size: 16px !important; padding-bottom: 8px !important; margin-bottom: 12px !important; }
-    .toc-box ul li { margin: 4px 0; font-size: 14px; line-height: 1.6; }
-    .toc-box a { padding: 10px 12px; font-size: 14px; }
-    .toc-box .toc-close-mobile {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 36px;
-      height: 36px;
-      border: none;
-      background: #f0f0f5;
-      border-radius: 50%;
-      font-size: 18px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #333;
-    }
-    .toc-backdrop { background: rgba(0, 0, 0, 0.5); }
-  }
-
-  /* TOC 弹层(点击空白会关闭) */
-  .toc-toggle {
-    position: fixed;
-    top: 80px;
-    left: 16px;
-    z-index: 9999;
-    background: #007aff;
-    color: white;
-    border: none;
-    border-radius: 22px;
-    padding: 10px 18px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.18);
-    transition: transform 0.15s, background 0.15s;
-  }
-  .toc-toggle:hover { background: #0066d6; transform: scale(1.05); }
-  .toc-toggle.open { background: #555; }
-
-  .toc-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.25);
-    z-index: 9998;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s;
-  }
-  .toc-backdrop.open {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .toc-box {
-    position: fixed;
-    top: 130px;
-    left: 16px;
-    width: 300px;
-    max-height: calc(100vh - 160px);
-    overflow-y: auto;
-    background: #fff;
-    border: 1px solid #e8e8ed;
-    border-radius: 12px;
-    padding: 16px 20px;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
-    z-index: 9999;
-    opacity: 0;
-    transform: translateY(-8px) scale(0.96);
-    pointer-events: none;
-    transition: opacity 0.18s, transform 0.18s;
-  }
-  .toc-box.open {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    pointer-events: auto;
-  }
-  .toc-box h2 { font-size: 17px !important; margin: 0 0 12px !important; border-bottom: 2px solid #007aff !important; padding-bottom: 8px !important; }
-  .toc-box ul { list-style: none; padding-left: 0; margin: 0; }
-  .toc-box ul li { margin: 8px 0; font-size: 13px; line-height: 1.55; }
-  .toc-box a { color: #1d1d1f; text-decoration: none; display: block; padding: 4px 8px; border-radius: 6px; transition: background 0.1s; }
-  .toc-box a:hover { background: #f0f0f5; color: #007aff; }
-  .toc-close-mobile { display: none; }
-
-
-  /* 嵌套 TOC 样式 */
-  .toc-box { width: 360px !important; max-height: calc(100vh - 80px) !important; }
-  .toc-box .toc-tree { list-style: none; padding-left: 0; margin: 0; }
-  .toc-box .toc-tree ul { list-style: none; padding-left: 14px; margin: 2px 0 4px 6px; border-left: 1px dashed #d0d0d6; }
-  .toc-box .toc-tree li { line-height: 1.45; margin: 1px 0; }
-  .toc-box .toc-tree li.toc-h2 { margin: 6px 0 2px 0; }
-  .toc-box .toc-tree li.toc-h2 > a { font-weight: 600; color: #007aff; font-size: 12.5px; display: block; padding: 2px 0; }
-  .toc-box .toc-tree li.toc-h3 > a { font-size: 11.5px; color: #333; padding: 1px 0; display: block; }
-  .toc-box .toc-tree li.toc-h4 > a { font-size: 10.5px; color: #666; padding: 0; display: block; }
-  .toc-box .toc-tree a { text-decoration: none; }
-  .toc-box .toc-tree a:hover { color: #007aff; text-decoration: underline; }
-
-
-  
-</style>
+<style> * { box-sizing: border-box; } body { font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif; margin: 0; padding: 24px 20px; background: #f5f5f7; color: #1d1d1f; line-height: 1.6; } .container { max-width: 900px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 40px 48px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); } h1 { font-size: 26px; margin-bottom: 4px; } .subtitle { font-size: 14px; color: #86868b; margin: 0 0 16px; } h2 { font-size: 20px; margin-top: 36px; border-bottom: 2px solid #e8e8ed; padding-bottom: 8px; color: #1d1d1f; } h3 { font-size: 16px; margin-top: 24px; color: #333; } h4 { font-size: 14px; margin-top: 16px; color: #555; } table { border-collapse: collapse; width: 100%; max-width: 100%; margin: 12px 0; font-size: 14px; table-layout: auto; } th { background: #f0f0f5; text-align: left; padding: 8px 12px; border: 1px solid #ddd; } td { padding: 7px 12px; border: 1px solid #eee; vertical-align: top; } th, td { overflow-wrap: anywhere; word-break: break-word; } tr:nth-child(even) td { background: #fafafa; } .mobile-hint { display: none; } img { max-width: 100%; height: auto; } hr { border: none; border-top: 1px solid #e8e8ed; margin: 24px 0; } blockquote { border-left: 4px solid #ddd; padding: 8px 16px; margin: 12px 0; color: #666; font-size: 14px; } ul, ol { padding-left: 24px; font-size: 14px; } li { margin-bottom: 4px; } em { color: #666; } @media (max-width: 600px) { .container { padding: 24px 20px; } table { font-size: 12px; display: block; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; } th, td { padding: 5px 7px; } /* 横向滚动时冻结第一列,避免看串行 */ th:first-child, td:first-child { position: sticky; left: 0; background: #fff; z-index: 3; } tr:nth-child(even) td:first-child { background: #fafafa; } .mobile-hint { display: block; font-size: 12px; color: #86868b; margin: 8px 0 -4px; } body { padding: 12px 8px 24px; } /* TOC 移动端适配 */ .toc-toggle { top: max(8px, env(safe-area-inset-top, 8px)); left: 8px; padding: 8px 14px; font-size: 13px; border-radius: 18px; z-index: 99999; } .toc-box { top: 0; left: 0; right: 0; width: 100vw; max-width: 100vw; height: 80vh; max-height: 80vh; border-radius: 0 0 16px 16px; border: none; border-top: 3px solid #007aff; padding: 56px 16px 20px; transform: translateY(-100%); z-index: 99999; } .toc-box.open { transform: translateY(0); } .toc-box h2 { font-size: 16px !important; padding-bottom: 8px !important; margin-bottom: 12px !important; } .toc-box ul li { margin: 4px 0; font-size: 14px; line-height: 1.6; } .toc-box a { padding: 10px 12px; font-size: 14px; } .toc-box .toc-close-mobile { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border: none; background: #f0f0f5; border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #333; } .toc-backdrop { background: rgba(0, 0, 0, 0.5); } } /* TOC 弹层(点击空白会关闭) */ .toc-toggle { position: fixed; top: 80px; left: 16px; z-index: 9999; background: #007aff; color: white; border: none; border-radius: 22px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.18); transition: transform 0.15s, background 0.15s; } .toc-toggle:hover { background: #0066d6; transform: scale(1.05); } .toc-toggle.open { background: #555; } .toc-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.25); z-index: 9998; opacity: 0; pointer-events: none; transition: opacity 0.2s; } .toc-backdrop.open { opacity: 1; pointer-events: auto; } .toc-box { position: fixed; top: 130px; left: 16px; width: 300px; max-height: calc(100vh - 160px); overflow-y: auto; background: #fff; border: 1px solid #e8e8ed; border-radius: 12px; padding: 16px 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.18); z-index: 9999; opacity: 0; transform: translateY(-8px) scale(0.96); pointer-events: none; transition: opacity 0.18s, transform 0.18s; } .toc-box.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; } .toc-box h2 { font-size: 17px !important; margin: 0 0 12px !important; border-bottom: 2px solid #007aff !important; padding-bottom: 8px !important; } .toc-box ul { list-style: none; padding-left: 0; margin: 0; } .toc-box ul li { margin: 8px 0; font-size: 13px; line-height: 1.55; } .toc-box a { color: #1d1d1f; text-decoration: none; display: block; padding: 4px 8px; border-radius: 6px; transition: background 0.1s; } .toc-box a:hover { background: #f0f0f5; color: #007aff; } .toc-close-mobile { display: none; } /* 嵌套 TOC 样式 */ .toc-box { width: 360px !important; max-height: calc(100vh - 80px) !important; } .toc-box .toc-tree { list-style: none; padding-left: 0; margin: 0; } .toc-box .toc-tree ul { list-style: none; padding-left: 14px; margin: 2px 0 4px 6px; border-left: 1px dashed #d0d0d6; } .toc-box .toc-tree li { line-height: 1.45; margin: 1px 0; } .toc-box .toc-tree li.toc-h2 { margin: 6px 0 2px 0; } .toc-box .toc-tree li.toc-h2 > a { font-weight: 600; color: #007aff; font-size: 12.5px; display: block; padding: 2px 0; } .toc-box .toc-tree li.toc-h3 > a { font-size: 11.5px; color: #333; padding: 1px 0; display: block; } .toc-box .toc-tree a { text-decoration: none; } .toc-box .toc-tree a:hover { color: #007aff; text-decoration: underline; } </style>
 <style>
   h2, h3 { scroll-margin-top: 24px; }
   .subtitle { font-size: 14px; color: #86868b; margin: 0 0 8px; }
@@ -189,7 +25,7 @@
 <p class="subtitle">车型、价格、版本决策全保留；删重复参数与未核实信息</p>
 <p class="meta">先看「一分钟决策表」锁定 2-3 个候选，再看各章买点/坑点，最后决定买哪个版本。</p>
 
-<p><strong>2026-12-12 · v4.1</strong> ｜ 只留影响「买哪台、买哪个版本」的信息；价格以北京门店/指导价为准。</p>
+<p><strong>2026-12-12 · v4.2</strong> ｜ 只留影响「买哪台、买哪个版本」的信息；价格以北京门店/指导价为准。</p>
 <blockquote>
 <p>用法：决策表锁定 2-3 台 → 看各章「结论」→ 用版本表决定加不加钱。</p>
 </blockquote>
@@ -308,6 +144,12 @@
 <td>164kg/座760/已停产</td>
 <td>二手 1.5-1.8 万捡漏</td>
 </tr>
+<tr>
+<td>本田 CM250</td>
+<td>未定/预估1.8万</td>
+<td>249cc/18.7kW/175kg/座690/E-Clutch</td>
+<td>2027 初国产，低座巡航，等价格</td>
+</tr>
 </tbody></table>
 <p><strong>版本</strong>：</p>
 <table>
@@ -343,7 +185,13 @@
 <td>+4-5k→制动+排气+贴花</td>
 <td>只买中配</td>
 </tr>
+<tr>
+<td>CM250 标准→E-Clutch</td>
+<td>未定价→电控离合</td>
+<td>等公布，E-Clutch 是核心</td>
+</tr>
 </tbody></table>
+<p><strong>结论</strong>：1 万选 CGX150；2 万内等 CM250（690mm 座高+E-Clutch）；要现车选 CL300/250CL-X。</p>
 <h2 id="入门-ADV150-300cc">🏍️ 入门 ADV（150-300cc）</h2>
 <table>
 <thead>
@@ -679,6 +527,12 @@
 <td>大空间</td>
 </tr>
 <tr>
+<td>五羊本田 NWS150</td>
+<td>13,180-15,000</td>
+<td>149.7cc/11.4kW/133kg/座765/24L/ABS+TCS</td>
+<td>短轴平踏，通勤灵活；高配划算</td>
+</tr>
+<tr>
 <td>新大洲 NS150ES</td>
 <td>13,380-16,280</td>
 <td>11.4kW/141kg/双ABS/TCS</td>
@@ -721,7 +575,7 @@
 <td>光阳品质+平踏</td>
 </tr>
 </tbody></table>
-<p><strong>怎么选</strong>：省钱合资 NS150ES STD；智能 NS150GX 高配；安全 NWT150 Pro；性能 升仕150X；复古 NS150LA Pro。</p>
+<p><strong>怎么选</strong>：省钱合资 NS150ES STD；短轴平踏 NWS150 高配；智能 NS150GX 高配；安全 NWT150 Pro；性能 升仕150X；复古 NS150LA Pro。</p>
 <p><strong>版本</strong>：</p>
 <table>
 <thead>
@@ -732,6 +586,16 @@
 </tr>
 </thead>
 <tbody><tr>
+<td>NWS150 标准→高配</td>
+<td>+1,200→气瓶后减+胎压+智能钥匙</td>
+<td>划算</td>
+</tr>
+<tr>
+<td>NWS150 标准→箱杠</td>
+<td>+670→尾箱+护杠</td>
+<td>按需</td>
+</tr>
+<tr>
 <td>NS150ES STD→箱杠</td>
 <td>+500→尾箱+护杠</td>
 <td>实用必加</td>
@@ -1109,7 +973,7 @@
 </tr>
 </tbody></table>
 <p>单版本闭眼买；要声浪/品牌看 QJMOTOR 闪600。</p>
-<h2 id="复古攀爬500cc+">🏍️ 复古攀爬（500cc+）</h2>
+<h2 id="复古攀爬250-500cc">🏍️ 复古攀爬（250-500cc）</h2>
 <table>
 <thead>
 <tr>
@@ -1120,13 +984,20 @@
 </tr>
 </thead>
 <tbody><tr>
+<td>本田 CB250SS</td>
+<td>预估1.6-1.8万</td>
+<td>249cc/17.7kW/160kg/双ABS/TFT/Pro-Link</td>
+<td>2027 春到店，复古攀爬首选候选</td>
+</tr>
+<tr>
 <td>凯越 500F</td>
 <td>32,800-38,900</td>
 <td>471cc/35kW/183kg/座790/18L/离210</td>
 <td>复古+轻越野；城市版首选</td>
 </tr>
 </tbody></table>
-<p><strong>版本</strong>：城市 32,800→首选；攀爬 36,800→按需；旷野 38,900→+6,100 换 210mm 离地，非重度越野不值。</p>
+<p><strong>版本</strong>：城市 32,800→首选；攀爬 36,800→按需；旷野 38,900→+6,100 换 210mm 离地，非重度越野不值。CB250SS 分标准/玩家版，差异主要是配色，价格未公布。</p>
+<p><strong>结论</strong>：现在买 500F 城市版；能等且预算 1.8 万内，等 CB250SS（水冷+金色倒叉+多连杆）。</p>
 <p><strong>注意</strong>：168cm 以下挪车吃力；透明风挡雨天/反光可能干扰视线。</p>
 <h2 id="口径">📌 口径</h2>
 <p>价格为指导价/北京门店，促销浮动 500-3,000；续航官方与实测差距大，已标实测；未核实/停售车型不收录。</p>
@@ -1155,7 +1026,7 @@
 <li class="toc-h2"><a href="#本田-150-版本树">🌳 本田 150 版本树</a></li>
 <li class="toc-h2"><a href="#北京电摩-电自">🛵 北京电摩 / 电自</a></li>
 <li class="toc-h2"><a href="#国产巡航-中大排">🏍️ 国产巡航 / 中大排</a></li>
-<li class="toc-h2"><a href="#复古攀爬500cc+">🏍️ 复古攀爬（500cc+）</a></li>
+<li class="toc-h2"><a href="#复古攀爬250-500cc">🏍️ 复古攀爬（250-500cc）</a></li>
 <li class="toc-h2"><a href="#口径">📌 口径</a></li>
 </ul>
 </div>
